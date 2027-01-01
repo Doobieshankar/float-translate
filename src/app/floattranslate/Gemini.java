@@ -18,10 +18,9 @@ class Gemini {
     // Tried in this order, best first. Each has its own free daily limit, noted here as of January 2027.
     private static final String[] MODELS = {
             "gemini-helium", "gemini-3.8-flash", "gemini-3.6-flash", // 20 messages each
-            "qwen/qwen3.8-27b", // 100, from Groq
-            "gemini-3.5-flash-lite"}; // 500, the least accurate
+            "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}; // 500 each, less accurate; Google retires 3.1 in May 2027
 
-    // Google or Groq answered, but with an error.
+    // Google answered, but with an error.
     static class Refused extends IOException {
         final int status;
 
@@ -46,7 +45,7 @@ class Gemini {
             + " alphabet, similar spelling, and the same mix of English words. If they type with English letters, so do you.";
 
     // Returns {translation, replies: [{text, meaning}]}.
-    static JSONObject read(String geminiKey, String groqKey, String from, String to, String message, JSONArray friendMessages,
+    static JSONObject read(String key, String from, String to, String message, JSONArray friendMessages,
             JSONArray myReplies) throws IOException, JSONException {
         String instruction = "You help me chat with a friend. Translate message into " + to + ". The friend wrote it in " + from
                 + ", possibly typed in English letters with casual spelling and mixed with English words. Work out the meaning"
@@ -57,18 +56,18 @@ class Gemini {
         JSONObject input = new JSONObject().put("message", message)
                 .put("friend_messages", friendMessages).put("my_replies", myReplies);
         JSONObject replies = new JSONObject().put("type", "array").put("items", REPLY);
-        return ask(geminiKey, groqKey, instruction, input, object(new JSONObject().put("translation", TEXT).put("replies", replies)));
+        return ask(key, instruction, input, object(new JSONObject().put("translation", TEXT).put("replies", replies)));
     }
 
     // Returns {text, meaning}.
-    static JSONObject write(String geminiKey, String groqKey, String from, String to, String myWords, String message,
+    static JSONObject write(String key, String from, String to, String myWords, String message,
             JSONArray friendMessages) throws IOException, JSONException {
         String instruction = "You help me chat with a friend who writes in " + from + ". Put my_words into the friend's language as"
                 + " a casual reply to message, keeping exactly what I mean." + STYLE + " Give the meaning of the result in " + to
                 + "." + RULES;
         JSONObject input = new JSONObject().put("my_words", myWords).put("message", message)
                 .put("friend_messages", friendMessages);
-        return ask(geminiKey, groqKey, instruction, input, REPLY);
+        return ask(key, instruction, input, REPLY);
     }
 
     private static final JSONObject TEXT, REPLY;
@@ -83,43 +82,30 @@ class Gemini {
     }
 
     private static JSONObject object(JSONObject fields) throws JSONException {
-        return new JSONObject().put("type", "object").put("properties", fields).put("required", fields.names())
-                .put("additionalProperties", false); // Groq insists on this
+        return new JSONObject().put("type", "object").put("properties", fields).put("required", fields.names());
     }
 
     // Moves on to the next model when one is silent, busy, over its limit or retired.
-    private static JSONObject ask(String geminiKey, String groqKey, String instruction, JSONObject input, JSONObject schema)
+    private static JSONObject ask(String key, String instruction, JSONObject input, JSONObject schema)
             throws IOException, JSONException {
-        String badKey = "";
-        Refused badKeyError = null;
         int silent = 0;
-        Exception last = null;
-        for (String model : MODELS) {
-            boolean groq = model.startsWith("qwen/");
-            String key = groq ? groqKey : geminiKey;
-            if (key.isEmpty() || key.equals(badKey)) continue;
+        for (int i = 0; ; i++) {
+            boolean lastModel = i == MODELS.length - 1;
             try {
-                return groq ? askGroq(model, key, instruction, input, schema) : askGemini(model, key, instruction, input, schema);
+                return send(MODELS[i], key, instruction, input, schema);
             } catch (UnknownHostException offline) {
                 throw offline;
             } catch (Refused refused) {
-                last = refused;
-                if (refused.otherModelsMayWork()) continue;
-                badKey = key;
-                badKeyError = refused;
+                if (lastModel || !refused.otherModelsMayWork()) throw refused;
             } catch (IOException noAnswer) {
-                last = noAnswer;
-                if (++silent == 2) break; // each one costs up to 30 seconds
+                if (lastModel || ++silent == 2) throw noAnswer; // each one costs up to 30 seconds
             } catch (JSONException unreadable) {
-                last = unreadable;
+                if (lastModel) throw unreadable;
             }
         }
-        if (badKeyError != null) throw badKeyError; // the one problem waiting does not solve
-        if (last instanceof JSONException) throw (JSONException) last;
-        throw (IOException) last;
     }
 
-    private static JSONObject askGemini(String model, String key, String instruction, JSONObject input, JSONObject schema)
+    private static JSONObject send(String model, String key, String instruction, JSONObject input, JSONObject schema)
             throws IOException, JSONException {
         JSONObject body = new JSONObject()
                 .put("model", model)
@@ -128,26 +114,9 @@ class Gemini {
                 .put("input", input.toString())
                 .put("response_format", new JSONObject().put("type", "text").put("mime_type", "application/json").put("schema", schema))
                 .put("generation_config", new JSONObject().put("thinking_level", "low"));
-        return new JSONObject(answer(send("https://generativelanguage.googleapis.com/v1beta/interactions", "x-goog-api-key", key, body)));
-    }
 
-    private static JSONObject askGroq(String model, String key, String instruction, JSONObject input, JSONObject schema)
-            throws IOException, JSONException {
-        JSONObject body = new JSONObject()
-                .put("model", model)
-                .put("messages", new JSONArray()
-                        .put(new JSONObject().put("role", "system").put("content", instruction))
-                        .put(new JSONObject().put("role", "user").put("content", input.toString())))
-                .put("response_format", new JSONObject().put("type", "json_schema").put("json_schema",
-                        new JSONObject().put("name", "answer").put("strict", true).put("schema", schema)))
-                .put("reasoning_effort", "low")
-                .put("reasoning_format", "hidden");
-        return new JSONObject(new JSONObject(send("https://api.groq.com/openai/v1/chat/completions", "Authorization", "Bearer " + key, body))
-                .getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content"));
-    }
-
-    private static String send(String url, String keyHeader, String key, JSONObject body) throws IOException {
-        HttpURLConnection http = (HttpURLConnection) new URL(url).openConnection();
+        HttpURLConnection http = (HttpURLConnection)
+                new URL("https://generativelanguage.googleapis.com/v1beta/interactions").openConnection();
         try {
             http.setConnectTimeout(10_000);
             http.setReadTimeout(20_000);
@@ -155,12 +124,12 @@ class Gemini {
             // Android would reuse the last connection, which may have died since: the request then waits for nothing.
             http.setRequestProperty("Connection", "close");
             http.setRequestProperty("Content-Type", "application/json");
-            http.setRequestProperty("Api-Revision", "2026-05-20"); // Gemini's; Groq ignores it
-            http.setRequestProperty(keyHeader, key);
+            http.setRequestProperty("Api-Revision", "2026-05-20");
+            http.setRequestProperty("x-goog-api-key", key);
             try (OutputStream out = http.getOutputStream()) {
                 out.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
-            if (http.getResponseCode() == 200) return readAll(http.getInputStream());
+            if (http.getResponseCode() == 200) return new JSONObject(answer(readAll(http.getInputStream())));
             throw new Refused(refusal(readAll(http.getErrorStream()), http.getResponseCode()), http.getResponseCode());
         } finally {
             http.disconnect();

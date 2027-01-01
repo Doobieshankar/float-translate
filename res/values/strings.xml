@@ -10,14 +10,14 @@
     <string name="stop">Stop</string>
     <string name="how_title">How to use it</string>
     <string name="how">1. In a chat, long-press a message and tap Copy.\n2. Tap the floating button to see the translation and reply ideas.\n3. Tap a reply to copy it, then paste it in the chat.\n\nEvery message and its reply ideas stay under the clock icon.</string>
-    <string name="privacy">Your messages are saved only on this phone. When you translate, the new message and samples of up to 10 earlier messages and replies go to Google Gemini, or to Groq if you added its key, so that replies match how you two write. With a free Gemini key, Google may use that text to improve its products.</string>
+    <string name="privacy">Your messages are saved only on this phone. When you translate, the new message and samples of up to 10 earlier messages and replies go to Google Gemini so that replies match how you two write. With a free Gemini key, Google may use that text to improve its products.</string>
     <string name="bubble">Translate copied text</string>
     <string name="running">Tap to translate copied text</string>
     <string name="close">Close</string>
     <string name="key">Your Gemini API key</string>
     <string name="key_hint">Paste your key here</string>
     <string name="key_help">Free from https://aistudio.google.com/apikey. It stays on this phone and is sent only to Google.</string>
-    <string name="no_key">Open Float Translate Gemini and paste a Gemini or Groq API key first.</string>
+    <string name="no_key">Open Float Translate Gemini and paste your Gemini API key first.</string>
     <string name="translate">Translate</string>
     <string name="translating">Translating…</string>
     <string name="copy">Copy</string>
@@ -39,8 +39,6 @@
     <string name="history_empty">Nothing saved yet. Copy a message in a chat, then tap the floating button.</string>
     <string name="back">Back</string>
     <string name="clear">Delete all saved messages</string>
-    <string name="groq">Your Groq API key (optional)</string>
-    <string name="groq_help">A backup for when Gemini is busy or used up. Free from https://console.groq.com/keys. It stays on this phone and is sent only to Groq.</string>
     <string name="busy">All the free models are busy or used up. Wait a minute, then try again.\n\n%1$s</string>
     <string name="newer">Newer</string>
     <string name="older">Older</string>

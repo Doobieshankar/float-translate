@@ -9,7 +9,7 @@ It was made for friends who type Kannada in English letters ("hegitheera?"), and
 | Branch | Translates with | Needs |
 |---|---|---|
 | `main`, `google-translate` | The Google Translate website, in a popup | Internet |
-| `gemini` | The Gemini API, with Groq as an optional backup | Internet and your own free API key |
+| `gemini` | The Gemini API | Internet and your own free API key |
 
 ## Gemini key
 
@@ -19,9 +19,7 @@ On the free tier, Google may use the text you translate to improve its products.
 
 ## More free messages
 
-The app tries several models and moves to the next when one is busy or used up. Each has its own daily limit. On the free tiers in January 2027 these were about 20 messages each for Gemini Helium, 3.8 Flash and 3.6 Flash, and 500 for Gemini 3.5 Flash-Lite.
-
-For 100 more from another company, create a free key at https://console.groq.com/keys and paste it into the second key field. Your limits can differ: see [Gemini](https://aistudio.google.com/rate-limit) and [Groq](https://console.groq.com/docs/rate-limits).
+The app tries several models and moves to the next when one is busy or used up. Each has its own daily limit. On the free tiers in January 2027 these were about 20 messages each for Gemini Helium, 3.8 Flash and 3.6 Flash, and 500 each for Gemini 3.5 and 3.1 Flash-Lite. [See your own limits](https://aistudio.google.com/rate-limit).
 
 ## Use it
 
@@ -36,7 +34,7 @@ Requires Android 8.0 or newer.
 ## Permissions and privacy
 
 - The app does not use an accessibility service or screen capture, so it cannot read your screen.
-- Text is sent to Google, or to Groq if you added its key, only when you tap the button, its notification, or ask for a translation. Text marked as a password is skipped.
+- Text is sent to Google only when you tap the button, its notification, or ask for a translation. Text marked as a password is skipped.
 - All messages are saved on the phone until you delete them with the bin icon or uninstall the app. Up to 10 earlier messages and 10 of your replies are sent along with each request so that replies match your style.
 
 ## Build
