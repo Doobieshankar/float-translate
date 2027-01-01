@@ -1,48 +1,59 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Float Translate Gemini</string>
+    <string name="app_name">Float Translate Offline</string>
     <string name="status_on">The floating button is on. Open any chat.</string>
-    <string name="status_off">Choose your languages, then start.</string>
+    <string name="status_off">Choose your languages, download once, then start.</string>
     <string name="from">My friends write in</string>
     <string name="to">Translate into</string>
-    <string name="detect">Detect language</string>
     <string name="start">Start</string>
     <string name="stop">Stop</string>
     <string name="how_title">How to use it</string>
-    <string name="how">1. In a chat, long-press a message and tap Copy.\n2. Tap the floating button to see the translation and reply ideas.\n3. Tap a reply to copy it, then paste it in the chat.\n\nEvery message and its reply ideas stay under the clock icon.</string>
-    <string name="privacy">Your messages are saved only on this phone. When you translate, the new message and samples of up to 10 earlier messages and replies go to Google Gemini so that replies match how you two write. With a free Gemini key, Google may use that text to improve its products.</string>
+    <string name="how">1. In a chat, long-press a message and tap Copy.\n2. Tap the floating button to see the translation.\n3. Tap a reply to copy it, or write your own, then paste it in the chat.\n\nEvery message stays under the clock icon.</string>
+    <string name="privacy">Your messages never leave this phone. Google\'s translator may send Google technical data about the app and the phone, but not your text.</string>
     <string name="bubble">Translate copied text</string>
     <string name="running">Tap to translate copied text</string>
     <string name="close">Close</string>
-    <string name="key">Your Gemini API key</string>
-    <string name="key_hint">Paste your key here</string>
-    <string name="key_help">Free from https://aistudio.google.com/apikey. It stays on this phone and is sent only to Google.</string>
-    <string name="no_key">Open Float Translate Gemini and paste your Gemini API key first.</string>
     <string name="translate">Translate</string>
     <string name="translating">Translating…</string>
     <string name="copy">Copy</string>
-    <string name="too_slow">No answer came in time. Check your internet, then try again.</string>
-    <string name="offline">No internet connection. Connect, then try again.</string>
+    <string name="offline">No internet connection. Connect, then tap Download.</string>
     <string name="failed">Could not translate: %1$s</string>
     <string name="direction">%1$s to %2$s</string>
-    <string name="reply_ideas">Reply ideas, tap to copy</string>
+    <string name="reply_ideas">Quick replies, tap to copy</string>
     <string name="write">Write my own reply</string>
     <string name="replying_to">Replying to</string>
-    <string name="my_words">Type in any language</string>
+    <string name="my_words">Type in English or %1$s</string>
     <string name="type_first">Type your reply first.</string>
-    <string name="new_ideas">Translate again with new ideas</string>
     <string name="try_again">Try again</string>
     <string name="copied">Copied. Now paste it in the chat.</string>
     <string name="you_copied">You copied: %1$s</string>
     <string name="history">All messages</string>
-    <string name="history_hint">%1$d to %2$d of %3$d. Tap one to open it with its reply ideas.</string>
+    <string name="history_hint">%1$d to %2$d of %3$d. Tap one to open it.</string>
     <string name="history_empty">Nothing saved yet. Copy a message in a chat, then tap the floating button.</string>
     <string name="back">Back</string>
     <string name="clear">Delete all saved messages</string>
-    <string name="busy">All the free models are busy or used up. Wait a minute, then try again.\n\n%1$s</string>
     <string name="newer">Newer</string>
     <string name="older">Older</string>
     <string name="clear_question">Delete all %1$d saved messages? You cannot get them back.</string>
     <string name="keep">Keep</string>
     <string name="delete">Delete</string>
+    <string name="models">Translation files</string>
+    <string name="download">Download</string>
+    <string name="download_help">About 370 MB, needed once. Use Wi-Fi and keep this screen open. After that, translating works without internet.</string>
+    <string name="downloading">Downloading: %1$d%%. Keep this screen open.</string>
+    <string name="downloading_languages">Almost done: getting the language files…</string>
+    <string name="downloaded">Downloaded. Translating now works without internet.</string>
+    <string name="download_failed">The download stopped: %1$s. Tap Download to go on from there.</string>
+    <string name="not_downloaded">Open Float Translate Offline and tap Download first.</string>
+    <string name="google">Translated on your phone by Google</string>
+    <string-array name="kannada_replies">
+        <item>Sari|Okay</item>
+        <item>Howda?|Is it so?</item>
+        <item>Naanu aamele heltheeni|I will tell you later</item>
+        <item>Swalpa time beku|I need some time</item>
+        <item>Tension thagobeda|Don\'t worry</item>
+        <item>Thumba thanks|Thanks a lot</item>
+        <item>Nanage gottilla|I don\'t know</item>
+        <item>Neevu hegiddeera?|How are you?</item>
+    </string-array>
 </resources>

@@ -32,6 +32,6 @@ assert pages[0][0] == "hola|" and pages[2][-1] == "m1|", "newest first, nothing 
 assert run("BY_MESSAGE", "m5", "kn", "ta") == ["m5|ok naanu maadtheeni"], "the newest translation of a message"
 assert run("BY_MESSAGE", "m5", "kn", "en") == [], "another language is translated afresh"
 assert run("BY_COPIED", "ok naanu maadtheeni") == ["m5|ok naanu maadtheeni"], "my copied reply opens its message"
-assert run("FRIEND_MESSAGES", "kn", "m5") == [f"m{i}" for i in range(25, 15, -1)], "newest 10 in this language"
-assert run("MY_REPLIES", "kn", "") == ["ok naanu maadtheeni"], "only real replies are samples"
+assert run("REPLIED", "kn") == ["m5|ok naanu maadtheeni"], "only messages I replied to"
+assert run("REPLIED", "es") == [], "replies stay in their language"
 print("History ok")

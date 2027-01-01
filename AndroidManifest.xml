@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.floattranslate" android:versionCode="5" android:versionName="2.3">
-    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- No accessibility service and no screen capture: those are what make other apps show warnings. -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -20,7 +19,7 @@
         </activity>
         <activity android:name=".PopupActivity" android:exported="false"
             android:theme="@style/Popup"
-            android:launchMode="singleTask" android:taskAffinity="app.floattranslate.gemini.popup"
+            android:launchMode="singleTask" android:taskAffinity="app.floattranslate.offline.popup"
             android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <service android:name=".BubbleService" android:exported="false"
@@ -28,5 +27,8 @@
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="Floating translate button shown while the user wants it" />
         </service>
+        <!-- ONNX Runtime's own usage reports: nothing here needs them. -->
+        <provider android:name="ai.onnxruntime.TelemetryInitializer" android:authorities="${applicationId}.onnx"
+            tools:node="remove" />
     </application>
 </manifest>

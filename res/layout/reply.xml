@@ -8,5 +8,5 @@
         <TextView android:id="@+id/reply_meaning" style="@style/Small" />
     </LinearLayout>
     <ImageView android:id="@+id/reply_icon" android:layout_width="24dp" android:layout_height="24dp"
-        android:layout_marginStart="12dp" android:tint="@color/blue" android:contentDescription="@string/copy" />
+        android:layout_marginStart="12dp" android:tint="@color/accent" android:contentDescription="@string/copy" />
 </LinearLayout>

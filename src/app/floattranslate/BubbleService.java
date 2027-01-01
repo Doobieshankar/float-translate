@@ -17,6 +17,8 @@ import android.view.ViewConfiguration;
 import android.view.WindowManager;
 import android.widget.ImageView;
 
+import java.io.IOException;
+
 public class BubbleService extends Service {
     private static final String STOP = "stop";
     static boolean running;
@@ -34,6 +36,13 @@ public class BubbleService extends Service {
         windows = getSystemService(WindowManager.class);
         showBubble();
         running = true;
+        new Thread(() -> {
+            try {
+                Offline.nativeScript(getApplicationContext());
+            } catch (IOException notReady) {
+                // the popup tells what is wrong
+            }
+        }).start();
     }
 
     @Override

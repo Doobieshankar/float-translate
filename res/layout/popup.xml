@@ -24,6 +24,10 @@
                 <TextView android:id="@+id/message" style="@style/Body" android:textIsSelectable="true" />
                 <TextView android:id="@+id/translation" style="@style/Translation" android:layout_marginTop="4dp"
                     android:textIsSelectable="true" />
+                <TextView android:id="@+id/english" style="@style/Body" android:layout_marginTop="4dp"
+                    android:textIsSelectable="true" />
+                <TextView android:id="@+id/google" style="@style/Small" android:layout_marginTop="4dp"
+                    android:text="@string/google" />
                 <TextView android:id="@+id/status" style="@style/Body" android:layout_marginTop="12dp"
                     android:accessibilityLiveRegion="polite" />
                 <TextView android:id="@+id/replies_label" style="@style/Small" android:layout_marginTop="16dp"
@@ -31,7 +35,7 @@
                 <LinearLayout android:id="@+id/replies" style="@style/Wide" android:orientation="vertical" />
                 <Button android:id="@+id/write" style="@style/MainButton" android:layout_marginTop="12dp"
                     android:text="@string/write" />
-                <Button android:id="@+id/again" style="@style/TextButton" />
+                <Button android:id="@+id/again" style="@style/TextButton" android:text="@string/try_again" />
             </LinearLayout>
 
             <LinearLayout android:id="@+id/write_screen" style="@style/Wide" android:orientation="vertical"

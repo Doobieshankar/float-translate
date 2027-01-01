@@ -11,7 +11,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 // Every translated message, kept until you delete it. An entry: message, from, to, time, translation,
-// replies [{text, meaning}], copied, and its id once saved.
+// english, copied, meaning (of copied), and its id once saved.
 class History extends SQLiteOpenHelper {
     static final int PAGE = 10;
 
@@ -24,18 +24,13 @@ class History extends SQLiteOpenHelper {
     private static final String BY_MESSAGE = "SELECT id, entry FROM messages WHERE message = ? AND source = ? AND target = ?"
             + " ORDER BY id DESC LIMIT 1";
     private static final String BY_COPIED = "SELECT id, entry FROM messages WHERE copied = ? ORDER BY id DESC LIMIT 1";
-    private static final String FRIEND_MESSAGES = "SELECT message FROM messages WHERE source = ? AND message <> ?"
-            + " ORDER BY id DESC LIMIT 10";
-    private static final String MY_REPLIES = "SELECT copied FROM messages WHERE source = ? AND message <> ? AND copied <> ''"
+    private static final String REPLIED = "SELECT id, entry FROM messages WHERE source = ? AND copied <> ''"
             + " ORDER BY id DESC LIMIT 10";
 
     private static History open;
 
-    private final Context context;
-
     private History(Context context) {
         super(context, "history.db", null, 1);
-        this.context = context;
     }
 
     private static synchronized SQLiteDatabase database(Context context) {
@@ -48,13 +43,6 @@ class History extends SQLiteOpenHelper {
         db.execSQL(CREATE);
         db.execSQL(INDEX_MESSAGE);
         db.execSQL(INDEX_COPIED);
-        // Up to version 2.1 the last 10 messages were kept in this file, newest first.
-        try {
-            JSONArray old = new JSONArray(context.getSharedPreferences("history", Context.MODE_PRIVATE).getString("messages", "[]"));
-            for (int i = old.length() - 1; i >= 0; i--) db.insertOrThrow("messages", null, row(old.getJSONObject(i)));
-        } catch (JSONException damaged) {
-            // nothing readable is left to bring over
-        }
     }
 
     @Override
@@ -88,7 +76,6 @@ class History extends SQLiteOpenHelper {
 
     static void clear(Context context) {
         database(context).delete("messages", null, null);
-        context.getSharedPreferences("history", Context.MODE_PRIVATE).edit().clear().apply();
     }
 
     static int count(Context context) {
@@ -109,13 +96,9 @@ class History extends SQLiteOpenHelper {
         return found != null ? found : entries(context, BY_COPIED, copied).optJSONObject(0);
     }
 
-    // Samples of how you two write, from the other messages in this language.
-    static JSONArray friendMessages(Context context, String from, String exceptMessage) {
-        return texts(context, FRIEND_MESSAGES, from, exceptMessage);
-    }
-
-    static JSONArray myReplies(Context context, String from, String exceptMessage) {
-        return texts(context, MY_REPLIES, from, exceptMessage);
+    // The latest messages you replied to in this language.
+    static JSONArray replied(Context context, String from) {
+        return entries(context, REPLIED, from);
     }
 
     private static JSONArray entries(Context context, String query, String... values) {
@@ -126,13 +109,5 @@ class History extends SQLiteOpenHelper {
             throw new AssertionError(e); // only row() writes them
         }
         return entries;
-    }
-
-    private static JSONArray texts(Context context, String query, String... values) {
-        JSONArray texts = new JSONArray();
-        try (Cursor rows = database(context).rawQuery(query, values)) {
-            while (rows.moveToNext()) texts.put(rows.getString(0));
-        }
-        return texts;
     }
 }

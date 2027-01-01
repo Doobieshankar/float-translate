@@ -22,8 +22,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
-import java.net.SocketTimeoutException;
-import java.net.UnknownHostException;
+import java.util.HashSet;
+import java.util.Set;
 
 public class PopupActivity extends Activity {
     private static final int[] SCREENS = {R.id.message_screen, R.id.write_screen, R.id.history_screen};
@@ -132,17 +132,15 @@ public class PopupActivity extends Activity {
     // Screen 1: the message, its translation and reply ideas.
 
     private void translate(String message) {
-        JSONArray friendMessages = History.friendMessages(this, from, message);
-        JSONArray myReplies = History.myReplies(this, from, message);
-        entry = newEntry(message); // translating again adds an entry, so earlier ideas are kept
+        entry = newEntry(message);
         showMessage();
         text(R.id.status, getString(R.string.translating));
         visible(R.id.again, false);
         JSONObject mine = entry;
+        String friends = from, mineLanguage = to;
         ask(R.id.status, () -> {
-            JSONObject answer = Gemini.read(key(), Languages.englishName(from), Languages.englishName(to),
-                    message, friendMessages, myReplies);
-            mine.put("translation", answer.getString("translation")).put("replies", answer.getJSONArray("replies"));
+            JSONObject answer = Offline.read(getApplicationContext(), friends, mineLanguage, message);
+            mine.put("translation", answer.getString("translation")).put("english", answer.getString("english"));
             History.save(getApplicationContext(), mine); // saved here so that closing the popup early loses nothing
             return mine;
         }, answer -> showMessage(), () -> visible(R.id.again, true));
@@ -160,17 +158,45 @@ public class PopupActivity extends Activity {
     private void showMessage() {
         request++;
         String translation = entry.optString("translation");
-        String friendsLanguage = from.equals(Languages.DETECT) ? getString(R.string.detect) : Languages.name(from);
-        screen(R.id.message_screen, getString(R.string.direction, friendsLanguage, Languages.name(to)));
+        screen(R.id.message_screen, getString(R.string.direction, Languages.name(from), Languages.name(to)));
         text(R.id.message, entry.optString("message"));
         text(R.id.translation, translation);
+        text(R.id.english, entry.optString("english"));
+        visible(R.id.google, !translation.isEmpty());
         text(R.id.status, "");
-        visible(R.id.again, true);
-        this.<TextView>findViewById(R.id.again).setText(translation.isEmpty() ? R.string.try_again : R.string.new_ideas);
-        JSONArray replies = entry.optJSONArray("replies");
-        showReplies(R.id.replies, replies == null ? new JSONArray() : replies);
-        visible(R.id.replies_label, replies != null && replies.length() > 0);
+        visible(R.id.again, translation.isEmpty());
+        JSONArray replies = translation.isEmpty() ? new JSONArray() : replyIdeas();
+        showReplies(R.id.replies, replies);
+        visible(R.id.replies_label, replies.length() > 0);
         visible(R.id.write, !translation.isEmpty());
+    }
+
+    // The reply you used for this message, your latest other replies, then ready-made ones.
+    private JSONArray replyIdeas() {
+        JSONArray ideas = new JSONArray();
+        Set<String> used = new HashSet<>();
+        addIdea(ideas, used, entry.optString("copied"), entry.optString("meaning"));
+        JSONArray replied = History.replied(this, from);
+        for (int i = 0; i < replied.length() && ideas.length() < 5; i++) {
+            JSONObject other = replied.optJSONObject(i);
+            addIdea(ideas, used, other.optString("copied"), other.optString("meaning"));
+        }
+        if (from.equals("kn")) {
+            for (String ready : getResources().getStringArray(R.array.kannada_replies)) {
+                String[] parts = ready.split("\\|");
+                addIdea(ideas, used, parts[0], parts[1]);
+            }
+        }
+        return ideas;
+    }
+
+    private static void addIdea(JSONArray ideas, Set<String> used, String words, String meaning) {
+        if (words.isEmpty() || !used.add(words)) return;
+        try {
+            ideas.put(new JSONObject().put("text", words).put("meaning", meaning));
+        } catch (JSONException e) {
+            throw new AssertionError(e);
+        }
     }
 
     private void showReplies(int id, JSONArray replies) {
@@ -186,15 +212,15 @@ public class PopupActivity extends Activity {
             boolean used = words.equals(entry.optString("copied"));
             card.setBackgroundResource(used ? R.drawable.reply_used : R.drawable.reply);
             card.<ImageView>findViewById(R.id.reply_icon).setImageResource(used ? R.drawable.check : R.drawable.copy);
-            card.setOnClickListener(v -> copy(words));
+            card.setOnClickListener(v -> copy(words, reply.optString("meaning")));
             list.addView(card);
         }
     }
 
-    private void copy(String words) {
+    private void copy(String words, String meaning) {
         getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), words));
         try {
-            entry.put("copied", words);
+            entry.put("copied", words).put("meaning", meaning);
         } catch (JSONException e) {
             throw new AssertionError(e);
         }
@@ -203,13 +229,14 @@ public class PopupActivity extends Activity {
         finish();
     }
 
-    // Screen 2: your own words, in your friend's style.
+    // Screen 2: your own words, in your friend's language.
 
     private void showWrite() {
         request++;
         screen(R.id.write_screen, getString(R.string.write));
         text(R.id.replying_to, entry.optString("message"));
         text(R.id.write_status, "");
+        this.<EditText>findViewById(R.id.my_words).setHint(getString(R.string.my_words, Languages.name(to)));
         showReplies(R.id.written, new JSONArray());
         EditText words = findViewById(R.id.my_words);
         words.setText("");
@@ -222,12 +249,10 @@ public class PopupActivity extends Activity {
             text(R.id.write_status, getString(R.string.type_first));
             return;
         }
-        String message = entry.optString("message");
-        JSONArray friendMessages = History.friendMessages(this, from, message);
+        String friends = from, mineLanguage = to;
         text(R.id.write_status, getString(R.string.translating));
         showReplies(R.id.written, new JSONArray());
-        ask(R.id.write_status, () -> Gemini.write(key(), Languages.englishName(from), Languages.englishName(to),
-                words, message, friendMessages), answer -> {
+        ask(R.id.write_status, () -> Offline.write(getApplicationContext(), friends, mineLanguage, words), answer -> {
             text(R.id.write_status, "");
             showReplies(R.id.written, new JSONArray().put(answer));
         }, () -> { });
@@ -274,17 +299,8 @@ public class PopupActivity extends Activity {
 
     // Asking for a translation, for screens 1 and 2.
 
-    private String key() {
-        return Languages.saved(this).getString("key", "");
-    }
-
     private void ask(int status, Work work, Done done, Runnable failed) {
         int mine = ++request;
-        if (key().isEmpty()) {
-            text(status, getString(R.string.no_key));
-            failed.run();
-            return;
-        }
         new Thread(() -> {
             try {
                 JSONObject answer = work.run();
@@ -294,9 +310,7 @@ public class PopupActivity extends Activity {
             } catch (IOException | JSONException | IllegalArgumentException | SQLException e) {
                 runOnUiThread(() -> {
                     if (mine != request) return;
-                    text(status, e instanceof SocketTimeoutException ? getString(R.string.too_slow)
-                            : e instanceof UnknownHostException ? getString(R.string.offline)
-                            : e instanceof Gemini.Refused && ((Gemini.Refused) e).mayWorkLater() ? getString(R.string.busy, e.getMessage())
+                    text(status, e instanceof Offline.NotDownloaded ? getString(R.string.not_downloaded)
                             : getString(R.string.failed, e.getMessage()));
                     failed.run();
                 });

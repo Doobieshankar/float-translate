@@ -3,3 +3,5 @@ build/
 *.idsig
 *.keystore
 .playwright-mcp/
+.gradle/
+local.properties

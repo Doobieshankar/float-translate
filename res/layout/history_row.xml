@@ -4,6 +4,6 @@
     android:background="?android:attr/selectableItemBackground">
     <TextView android:id="@+id/row_message" style="@style/Small" android:maxLines="2" android:ellipsize="end" />
     <TextView android:id="@+id/row_translation" style="@style/Label" android:maxLines="3" android:ellipsize="end" />
-    <TextView android:id="@+id/row_note" style="@style/Small" android:textColor="@color/blue"
+    <TextView android:id="@+id/row_note" style="@style/Small" android:textColor="@color/accent"
         android:maxLines="1" android:ellipsize="end" />
 </LinearLayout>
