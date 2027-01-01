@@ -20,6 +20,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 
 public class PopupActivity extends Activity {
     private static final int[] SCREENS = {R.id.message_screen, R.id.write_screen, R.id.history_screen};
@@ -273,7 +275,9 @@ public class PopupActivity extends Activity {
             } catch (IOException | JSONException | IllegalArgumentException e) {
                 runOnUiThread(() -> {
                     if (mine != request) return;
-                    text(status, getString(R.string.failed, e.getMessage()));
+                    text(status, e instanceof SocketTimeoutException ? getString(R.string.too_slow)
+                            : e instanceof UnknownHostException ? getString(R.string.offline)
+                            : getString(R.string.failed, e.getMessage()));
                     failed.run();
                 });
             }

@@ -21,6 +21,8 @@
     <string name="translate">Translate</string>
     <string name="translating">Translating…</string>
     <string name="copy">Copy</string>
+    <string name="too_slow">Google took too long to answer. Check your internet, then try again.</string>
+    <string name="offline">No internet connection. Connect, then try again.</string>
     <string name="failed">Could not translate: %1$s</string>
     <string name="direction">%1$s to %2$s</string>
     <string name="reply_ideas">Reply ideas, tap to copy</string>
