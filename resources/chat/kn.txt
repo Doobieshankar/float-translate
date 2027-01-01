@@ -1,0 +1,371 @@
+# Chat words as people type them in English letters, for ChatWords.java. It already treats aa/a, ee/i, oo/u, th/t, dh/d,
+# double letters and so on as the same: list only other differences.
+# A word:     proper spelling, then the ways it is typed.
+# = a phrase: the words above, |, what to write instead.
+# + a verb ending of one kind: kind, proper ending (- for none), the ways it is typed.
+# * a verb: for each kind of ending, kind:proper stem:the ways the stem is typed. Earlier lines win.
+ನಾನು nanu naanu
+ನನಗೆ nanage nange nanige nange
+ನನ್ನ nanna nan
+ನನ್ನನ್ನು nannanna nannannu nanna
+ನೀನು ninu
+ನಿನಗೆ ninage ninge ninige
+ನಿನ್ನ ninna nin
+ನಿನ್ನನ್ನು ninnanna ninnannu
+ನೀವು nivu neevu niv nivve
+ನಿಮಗೆ nimage nimge nimige
+ನಿಮ್ಮ nimma nim
+ನಾವು navu nav
+ನಮಗೆ namage namge
+ನಮ್ಮ namma nam
+ಅವನು avanu avnu avan
+ಅವಳು avalu avlu aval
+ಅವರು avaru avru
+ಅವನಿಗೆ avanige avnige avange
+ಅವಳಿಗೆ avalige avlige
+ಅವರಿಗೆ avarige avrige avrge
+ಅವರ avara avra
+ಇವರು ivaru ivru
+ಇವನು ivanu ivnu
+ಇವಳು ivalu ivlu
+ಅದು adu
+ಇದು idu
+ಅದನ್ನು adanna adanu adannu adna
+ಇದನ್ನು idanna idannu idna
+ಅದಕ್ಕೆ adakke adke
+ಇದಕ್ಕೆ idakke idke
+ಎಲ್ಲರೂ ellaru elru
+ಎಲ್ಲಾ ella yella
+ಏನು enu en yen yenu
+ಏನಾಯಿತು enaitu enaytu yenaitu enaithu
+ಯಾಕೆ yake yak yaake
+ಯಾವಾಗ yavaga yavag yawaga
+ಯಾರು yaru yar
+ಯಾರಿಗೆ yarige
+ಯಾವ yava
+ಯಾವುದು yavudu yavdu
+ಎಲ್ಲಿ elli yelli
+ಎಲ್ಲಿಗೆ ellige yellige
+ಹೇಗೆ hege heg
+ಎಷ್ಟು estu eshtu eshtu yestu
+ಹೇಗಿದ್ದೀರಿ hegiddira hegiddiri hegidira hegidiri hegitira hegitiri hegiddera hegidera hegidhira hegideera hegidira
+ಹೇಗಿದ್ದೀಯ hegiddiya hegidiya hegitiya hegiddia hegiddya
+ಹೇಗಿದೆ hegide hegidhe
+ಚೆನ್ನಾಗಿ cennagi cenagi cannagi chenagi
+ಚೆನ್ನಾಗಿದೆ cennagide cenagide cannagide
+ಚೆನ್ನಾಗಿದ್ದೇನೆ cennagiddini cennagidini cennagidine cannagidini cennagite cennagitini cennagitene
+ಚೆನ್ನಾಗಿದ್ದೀರಾ cennagiddira cennagidira cannagidira
+ಚೆನ್ನಾಗಿದ್ದೀಯ cennagiddiya cennagidiya cannagidiya
+ಹೌದು haudu houdu howdu hwdu hudu hu hoon hmm howd
+ಹೌದಾ hauda houda howda
+ಇಲ್ಲ illa ila
+ಇಲ್ವಾ ilva illva
+ಅಲ್ಲ alla ala
+ಅಲ್ಲವೇ alva allva
+ಅಲ್ಲಿ alli
+ಇಲ್ಲಿ illi
+ಇಲ್ಲಿಗೆ illige
+ಅಲ್ಲಿಗೆ allige
+ಇದೆ ide idhe ede
+ಇದೆಯಾ ideya idya
+ಇದ್ದೇನೆ iddini idini iddine idine iddeni idene
+ಇದ್ದೀಯ iddiya idiya iddia idia
+ಇದ್ದೀರಾ iddira idira iddiri
+ಇದ್ದಾರೆ iddare idare
+ಇದ್ದಾನೆ iddane idane
+ಇದ್ದಾಳೆ iddale idale
+ಇದ್ದೆ idde
+ಇದ್ದರು iddru iddaru
+ಎಲ್ಲಿದ್ದೀಯ elliddiya ellidiya yellidiya
+ಎಲ್ಲಿದ್ದೀರಾ elliddira ellidira yellidira
+ಎಲ್ಲಿದೆ ellide yellide
+ಬೇಕು beku bek
+ಬೇಕಾ beka
+ಬೇಡ beda bedi
+ಸರಿ sari seri
+ಸಾಕು saku sak
+ಗೊತ್ತು gottu gotu
+ಗೊತ್ತಾ gotta gota
+ಗೊತ್ತಿಲ್ಲ gottilla gotilla gotila
+ಗೊತ್ತಾಯಿತು gottaitu gotaitu
+ಗೊತ್ತಾಗಲಿಲ್ಲ gottaglilla gottagalilla gotaglilla
+ಇವತ್ತು ivattu ivatu evattu ivat
+ಇವತ್ತಿನ ivattina
+ನಾಳೆ nale nalle naale
+ನಾಡಿದ್ದು nadiddu nadidu
+ನಿನ್ನೆ ninne nenne
+ಮೊನ್ನೆ monne
+ಈಗ iga ivaga ivag ig
+ಆಮೇಲೆ amele amel aamele
+ಆಗಲೇ agale agle
+ಬೇಗ bega beg
+ನಿಧಾನವಾಗಿ nidanavagi nidhana nidana
+ಬೆಳಿಗ್ಗೆ beligge belagge bellige belige
+ಮಧ್ಯಾಹ್ನ madyana madyahna madhyana madyanha
+ಸಂಜೆ sanje sange
+ರಾತ್ರಿ ratri rathri
+ದಿನ dina
+ವಾರ vara
+ತಿಂಗಳು tingalu tinglu
+ವರ್ಷ varsa varusa
+ಸಮಯ samaya
+ತುಂಬಾ tumba tumbane
+ಸ್ವಲ್ಪ svalpa salpa swalp svlpa svalp
+ಜಾಸ್ತಿ jasti
+ಕಡಿಮೆ kadime kammi
+ಮತ್ತೆ matte
+ಮತ್ತು mattu
+ಆದರೆ adare adre
+ಅಂತ anta antha
+ಅಂದರೆ andre andare
+ಹಾಗೆ hage
+ಹೀಗೆ hige
+ಅಷ್ಟೇ aste ashte
+ಇಷ್ಟು istu
+ಅದಕ್ಕೇ adkke
+ಕೆಲಸ kelasa kelsa kelas kels
+ಊಟ uta oota
+ತಿಂಡಿ tindi
+ಕಾಫಿ kaapi
+ನೀರು niru
+ನಿದ್ದೆ nidde nidre
+ಮನೆ mane
+ಮನೆಗೆ manege
+ಮನೆಯಲ್ಲಿ maneli maneyalli manelli manalli
+ಊರು uru
+ಊರಿಗೆ urige
+ದುಡ್ಡು duddu dudu
+ಜ್ವರ jvara jwara
+ತಲೆನೋವು talenovu tale novu
+ನೋವು novu
+ಹುಷಾರು husaru hushar husar
+ಹುಷಾರಿಲ್ಲ husarilla
+ಅಮ್ಮ amma
+ಅಪ್ಪ appa
+ಅಣ್ಣ anna
+ತಮ್ಮ tamma
+ಅಕ್ಕ akka
+ತಂಗಿ tangi
+ಮಗ maga
+ಮಗಳು magalu
+ಹುಡುಗ huduga
+ಹುಡುಗಿ hudugi
+ಮದುವೆ maduve madve
+ಸ್ನೇಹಿತ snehita
+ಹೆಸರು hesaru hesru
+ಫೋನ್ phonu
+ಹೊಸ hosa
+ಹಳೆಯ hale haleya
+ದೊಡ್ಡ dodda
+ಚಿಕ್ಕ cikka
+ಒಳ್ಳೆಯ olle olleya ole
+ಒಳ್ಳೆಯದು olledu oledu
+ಕೋಪ kopa
+ಬೇಜಾರು bejaru bejar
+ಖುಷಿ kusi khushi
+ಇಷ್ಟ ista ishta
+ಪ್ರೀತಿ priti
+ಸುಳ್ಳು sullu sulu
+ನಿಜ nija
+ನಿಜವಾಗಲೂ nijavaglu nijavagalu nijvaglu nijavagi
+ಸಮಾಚಾರ samacara samachara
+ವಿಷಯ visaya vishya visya
+ಮಾತು matu
+ನೆನಪು nenapu nenpu
+ಕಷ್ಟ kasta
+ಸುಲಭ sulaba
+ಬಿಸಿ bisi
+ಚಳಿ cali
+ಮಳೆ male
+ದೇವರು devaru devru
+ಹಬ್ಬ habba
+ಜೊತೆ jote jotege jothege
+ಹತ್ತಿರ hattira hatra
+ದೂರ dura
+ಮುಂದೆ munde
+ಹಿಂದೆ hinde
+ಮೇಲೆ mele
+ಒಳಗೆ olage olge
+ಹೊರಗೆ horage horge
+ಮೊದಲು modalu modlu
+ಒಂದು ondu ond
+ಎರಡು eradu erdu
+ಮೂರು muru
+ನಾಲ್ಕು nalku naku
+ಐದು aidu
+ಒಬ್ಬ obba
+ಬಾ ba baro
+ಬನ್ನಿ banni bani
+ಹೋಗು hogu hogo
+ಹೋಗಿ hogi
+ತೆಗೆದುಕೊ tago togo tagolo
+ತೆಗೆದುಕೊಳ್ಳಿ tagoli tagolli togoli
+ಕೊಡು kodu kodo
+ಬಿಡು bidu bido
+ಬಿಡಿ bidi
+ಹೇಳು helu helo
+ನೋಡು nodu nodo
+ಮಾಡು madu mado
+ಕೇಳು kelu
+ಎದ್ದೇಳು eddelu eldelu
+ಎದ್ದೆಯಾ eddya eddeya
+ಮಲಗು malagu malko malgu
+ಮಲಗಿ malkoli malagi
+ಆಯಿತು aitu aytu aithu aitho
+ಆಯಿತಾ aita ayta
+ಆಗಿದೆ agide
+ಆಗಲ್ಲ agalla agolla agala
+ಆಗಲಿಲ್ಲ agalilla aglilla
+ಆಗುತ್ತದೆ agutte agatte agute aguthe
+ಹೋಗುತ್ತದೆ hogutte hogatte
+ಬರುತ್ತದೆ barutte baratte
+ನಿದ್ದೆ ಬರುತ್ತಿದೆ niddebartide
+ಭೇಟಿಯಾಗೋಣ sigona sigana
+ಭೇಟಿಯಾಗುತ್ತೇನೆ sigtini sigtine
+ಧನ್ಯವಾದ dhanyavada danyavada danyavadagalu
+ನಮಸ್ಕಾರ namaskara namaste
+ಕ್ಷಮಿಸಿ ksamisi
+ಶುಭ subha suba
+ಅನ್ನು na annu nna
+ಗೆ ge
+ಗೂ gu
+ಇಂದ inda
+ನೂ nu
+ಕಣೋ kano
+ಕಣೇ kane
+ಅಯ್ಯೋ ayyo aiyo
+ಪಾಪ papa
+ಹಾಯ್ hai hay
+ಬೇರೆ bere
+ಯಾರೋ yaro
+ಏನೋ eno
+ಏನಿಲ್ಲ enilla yenilla
+ಏನೂ enuu
+ಮುಗಿಯಿತು mugitu mugiyitu mugitha
+ಶುರು suru shuru
+ಸರಿಯಾಗಿ sariyagi sariagi
+ಸುಮ್ಮನೆ summane sumne
+ಸುಸ್ತು sustu
+ಹಸಿವು hasivu hasivi
+ಹಸಿವಾಗಿದೆ hasivagide hasivagtide
+ಬಂತು bantu banthu
+ಬಂತಾ banta
+ಹೋಯಿತು hoitu hoytu
+ಸಿಕ್ಕಿತು siktu sikitu
+ಸಿಕ್ಕಿತಾ sikta
+ಸಿಗಲಿಲ್ಲ siglilla sigalilla
+ಕಾಣಿಸುತ್ತಿಲ್ಲ kanstilla kanistilla
+ಪರವಾಗಿಲ್ಲ paravagilla parvagilla parwagilla
+ಟೆನ್ಶನ್ tension tensan
+ಇತ್ತು ittu itu
+ಇರಲಿಲ್ಲ irlilla iralilla
+ಅದೆಲ್ಲಾ adella
+ಹಾಳಾಗಿದೆ halagide halagidhe
+ಯೋಚನೆ yocne yocane
+ನಂಬಿಕೆ nambike
+ಗೊತ್ತಾಗುತ್ತಿಲ್ಲ gottagtilla gottagutilla
+ಗೊತ್ತಾಗುತ್ತೆ gottagutte
+ಕೇಳು kelsko kelisko
+ಹೇಳಿದ್ದು heliddu helidu
+ಮಾಡಿದ್ದು madiddu
+ಬಂದು bandu
+ಹೋಗೋಣ hogana
+ಆ a
+= ಏನು ಮಾಡುತ್ತದೆ | ಏನು ಮಾಡುತ್ತಿದ್ದೀರಾ
+= ಬೇಡ ಬಿಡಿ | ಬೇಡ, ಬಿಡಿ
+= ಬೇಡ ಬಿಡು | ಬೇಡ, ಬಿಡು
+= ಟೆನ್ಶನ್ ತೆಗೆದುಕೊಳ್ಳಬೇಡ | ಚಿಂತೆ ಮಾಡಬೇಡ
+= ಯಾಕೆ ಏನು | ಯಾಕೆ, ಏನು
++ present ತ್ತೇನೆ tini,utini,tine,utine,teni,uteni,tene,utene
++ present ತ್ತೀಯ tiya,utiya,tia,utia,tya,utya
++ present ತ್ತೀರಾ tira,utira,tera,utera
++ present ತ್ತೀರಿ tiri,utiri
++ present ತ್ತಾರೆ tare,utare
++ present ತ್ತಾರಾ tara,utara
++ present ತ್ತಾನೆ tane,utane
++ present ತ್ತಾನಾ tana,utana
++ present ತ್ತಾಳೆ tale,utale
++ present ತ್ತಾಳಾ tala,utala
++ present ತ್ತದೆ te,ute,tade,utade
++ present ತ್ತಾ ta,uta
++ present ತ್ತೇವೆ tivi,utivi,teve,uteve,tive,utive,tevi,utevi
++ present ತ್ತಿದ್ದೇನೆ tidini,utidini,tidine,utidine,tideni,utideni,tidene,utidene
++ present ತ್ತಿದ್ದೀಯ tidiya,utidiya,tidia,utidia,tidya,utidya
++ present ತ್ತಿದ್ದೀರಾ tidira,utidira,tidera,utidera
++ present ತ್ತಿದ್ದೀರಿ tidiri,utidiri
++ present ತ್ತಿದ್ದಾರೆ tidare,utidare
++ present ತ್ತಿದ್ದಾರಾ tidara,utidara
++ present ತ್ತಿದ್ದಾನೆ tidane,utidane
++ present ತ್ತಿದ್ದಾಳೆ tidale,utidale
++ present ತ್ತಿದೆ tide,utide
++ present ತ್ತಿದ್ದೆ tidde,utidde
++ present ತ್ತಿದ್ದೇವೆ tidivi,utidivi,tideve,utideve
++ present ತ್ತಿದ್ದರು tidru,utidru,tidaru,utidaru
++ present ತ್ತಿಲ್ಲ tilla,utilla,tila,utila
++ present ವುದಿಲ್ಲ alla,olla
++ present - u
++ must ಬೇಕು beku,abeku
++ must ಬೇಕಾ beka,abeka
++ must ಬೇಡ beda,abeda
++ must ಬೇಡಿ bedi,abedi
++ must ಬಹುದು bahudu,abahudu,bodu,abodu,bahud,abahud
++ must ಬಹುದಾ boda,aboda,bahuda,abahuda
++ must ಲಿಲ್ಲ lilla,alilla,lila,alila
++ must ಲು akke,oke,ake,okke
++ must ೋಣ ona,ana
++ must ಿ i
++ past ರು ru,aru
++ past ಿರಾ ra,ira
++ past ಿರಿ ri,iri
++ past ೆಯಾ ya,eya,iya
++ past ೆ e
++ past ನು a
++ past ಳು lu,alu
++ past ರೆ re,are
++ past ೆವು vi,evi
++ done ೇನೆ ini,ine,eni,ene
++ done ೀಯ iya,ia
++ done ೀರಾ ira
++ done ೀರಿ iri
++ done ಾರೆ are
++ done ಾನೆ ane
++ done ಾಳೆ ale
++ is ದೆ de
++ is ಲ್ಲ lla
+* present:ಮಾಡು:mad must:ಮಾಡ:mad done:ಮಾಡಿದ್ದ:madid is:ಮಾಡಿ:madi past:ಮಾಡಿದ:madid
+* present:ಮಾಡಿಕೊಳ್ಳು:madko,madkol must:ಮಾಡಿಕೊಳ್ಳ:madko,madkol done:ಮಾಡಿಕೊಂಡಿದ್ದ:madkondid,madkond is:ಮಾಡಿಕೊಂಡಿ:madkondi past:ಮಾಡಿಕೊಂಡ:madkond
+* present:ಹೋಗು:hog must:ಹೋಗ:hog done:ಹೋಗಿದ್ದ:hogid,hod is:ಹೋಗಿ:hogi past:ಹೋದ:hod
+* present:ಬರು:bar must:ಬರ:bar done:ಬಂದಿದ್ದ:bandid,band is:ಬಂದಿ:bandi past:ಬಂದ:band
+* present:ಹೇಳು:hel must:ಹೇಳ:hel done:ಹೇಳಿದ್ದ:helid,held is:ಹೇಳಿ:heli past:ಹೇಳಿದ:helid,held
+* present:ಕೇಳು:kel must:ಕೇಳ:kel done:ಕೇಳಿದ್ದ:kelid,keld is:ಕೇಳಿ:keli past:ಕೇಳಿದ:kelid,keld
+* present:ನೋಡು:nod must:ನೋಡ:nod done:ನೋಡಿದ್ದ:nodid is:ನೋಡಿ:nodi past:ನೋಡಿದ:nodid
+* present:ಕೊಡು:kod must:ಕೊಡ:kod done:ಕೊಟ್ಟಿದ್ದ:kottid,kott is:ಕೊಟ್ಟಿ:kotti past:ಕೊಟ್ಟ:kott
+* present:ತೆಗೆದುಕೊಳ್ಳು:tago,tagol,togo,togol must:ತೆಗೆದುಕೊಳ್ಳ:tago,tagol,togo,togol done:ತೆಗೆದುಕೊಂಡಿದ್ದ:tagondid,togondid,tagond,togond is:ತೆಗೆದುಕೊಂಡಿ:tagondi,togondi past:ತೆಗೆದುಕೊಂಡ:tagond,togond
+* present:ಕಳಿಸು:kals,kalis,kalus must:ಕಳಿಸ:kals,kalis,kalus done:ಕಳಿಸಿದ್ದ:kalsid,kalisid is:ಕಳಿಸಿ:kalsi,kalisi past:ಕಳಿಸಿದ:kalsid,kalisid
+* present:ಮಾತಾಡು:matad,matnad,matnad must:ಮಾತಾಡ:matad,matnad,matnad done:ಮಾತಾಡಿದ್ದ:matadid,matnadid is:ಮಾತಾಡಿ:matadi,matnadi past:ಮಾತಾಡಿದ:matadid,matnadid
+* present:ಮಲಗು:malag,malg must:ಮಲಗ:malag,malg done:ಮಲಗಿದ್ದ:malagid,malgid is:ಮಲಗಿ:malagi,malgi past:ಮಲಗಿದ:malagid,malgid
+* present:ಮಲಗಿಕೊಳ್ಳು:malko,malkol must:ಮಲಗಿಕೊಳ್ಳ:malko,malkol done:ಮಲಗಿಕೊಂಡಿದ್ದ:malkondid,malkond is:ಮಲಗಿಕೊಂಡಿ:malkondi past:ಮಲಗಿಕೊಂಡ:malkond
+* present:ತಿನ್ನು:tinn must:ತಿನ್ನ:tinn done:ತಿಂದಿದ್ದ:tindid,tind is:ತಿಂದಿ:tindi past:ತಿಂದ:tind
+* present:ಕುಡಿಯು:kudi,kudiy must:ಕುಡಿಯ:kudi,kudiy done:ಕುಡಿದಿದ್ದ:kudidid is:ಕುಡಿದಿ:kudidi past:ಕುಡಿದ:kudid
+* present:ಆಗು:ag must:ಆಗ:ag done:ಆಗಿದ್ದ:agid,ad is:ಆಗಿ:agi past:ಆದ:ad
+* present:ಇರು:ir must:ಇರ:ir done:ಇದ್ದಿದ್ದ:iddid,idd is:ಇದ್ದಿ:iddi past:ಇದ್ದ:idd
+* present:ಸಿಗು:sig must:ಸಿಗ:sig done:ಸಿಕ್ಕಿದ್ದ:sikkid,sikk is:ಸಿಕ್ಕಿ:sikki past:ಸಿಕ್ಕ:sikk
+* present:ಬಿಡು:bid must:ಬಿಡ:bid done:ಬಿಟ್ಟಿದ್ದ:bittid,bitt is:ಬಿಟ್ಟಿ:bitti past:ಬಿಟ್ಟ:bitt
+* present:ಕರೆಯು:kare,kari must:ಕರೆಯ:kare,kari done:ಕರೆದಿದ್ದ:karedid,kared is:ಕರೆದಿ:karedi past:ಕರೆದ:kared
+* present:ಓದು:od must:ಓದ:od done:ಓದಿದ್ದ:odid is:ಓದಿ:odi past:ಓದಿದ:odid
+* present:ಬರೆಯು:bare,bari must:ಬರೆಯ:bare,bari done:ಬರೆದಿದ್ದ:baredid,bared is:ಬರೆದಿ:baredi past:ಬರೆದ:bared
+* present:ಹಾಕು:hak must:ಹಾಕ:hak done:ಹಾಕಿದ್ದ:hakid is:ಹಾಕಿ:haki past:ಹಾಕಿದ:hakid
+* present:ಕಾಯು:kai must:ಕಾಯ:kai done:ಕಾದಿದ್ದ:kadid,kad is:ಕಾದಿ:kadi past:ಕಾದ:kad
+* present:ಮರೆಯು:mare,mari must:ಮರೆಯ:mare,mari done:ಮರೆತಿದ್ದ:maretid,martid,maret,mart is:ಮರೆತಿ:mareti,marti past:ಮರೆತ:maret,mart
+* present:ತಿಳಿದುಕೊಳ್ಳು:tilko,tilkol must:ತಿಳಿದುಕೊಳ್ಳ:tilko,tilkol done:ತಿಳಿದುಕೊಂಡಿದ್ದ:tilkondid,tilkond is:ತಿಳಿದುಕೊಂಡಿ:tilkondi past:ತಿಳಿದುಕೊಂಡ:tilkond
+* present:ನಗು:nag must:ನಗ:nag done:ನಕ್ಕಿದ್ದ:nakkid,nakk is:ನಕ್ಕಿ:nakki past:ನಕ್ಕ:nakk
+* present:ಹುಡುಕು:huduk,hudk must:ಹುಡುಕ:huduk,hudk done:ಹುಡುಕಿದ್ದ:hudukid,hudkid is:ಹುಡುಕಿ:huduki,hudki past:ಹುಡುಕಿದ:hudukid,hudkid
+* present:ಹೊರಡು:horad,hord,hor must:ಹೊರಡ:horad,hord,hor done:ಹೊರಟಿದ್ದ:horatid,horat is:ಹೊರಟಿ:horati past:ಹೊರಟ:horat
+* present:ಕೂತುಕೊಳ್ಳು:kutko,kutkol must:ಕೂತುಕೊಳ್ಳ:kutko,kutkol done:ಕೂತುಕೊಂಡಿದ್ದ:kutkondid,kutkond is:ಕೂತುಕೊಂಡಿ:kutkondi past:ಕೂತುಕೊಂಡ:kutkond
+* present:ತರು:tar must:ತರ:tar done:ತಂದಿದ್ದ:tandid,tand is:ತಂದಿ:tandi past:ತಂದ:tand
+* present:ತೋರಿಸು:toris,tors must:ತೋರಿಸ:toris,tors done:ತೋರಿಸಿದ್ದ:torisid,torsid is:ತೋರಿಸಿ:torisi,torsi past:ತೋರಿಸಿದ:torisid,torsid
+* present:ಸೇರು:ser must:ಸೇರ:ser done:ಸೇರಿದ್ದ:serid is:ಸೇರಿ:seri past:ಸೇರಿದ:serid
+* present:ಯೋಚಿಸು:yocis must:ಯೋಚಿಸ:yocis done:ಯೋಚಿಸಿದ್ದ:yocisid is:ಯೋಚಿಸಿ:yocisi past:ಯೋಚಿಸಿದ:yocisid
+* present:ಪ್ರೀತಿಸು:pritis must:ಪ್ರೀತಿಸ:pritis done:ಪ್ರೀತಿಸಿದ್ದ:pritisid is:ಪ್ರೀತಿಸಿ:pritisi past:ಪ್ರೀತಿಸಿದ:pritisid
+* present:ನಂಬು:namb must:ನಂಬ:namb done:ನಂಬಿದ್ದ:nambid is:ನಂಬಿ:nambi past:ನಂಬಿದ:nambid
+* present:ಹೆದರು:hedar must:ಹೆದರ:hedar done:ಹೆದರಿದ್ದ:hedarid is:ಹೆದರಿ:hedari past:ಹೆದರಿದ:hedarid

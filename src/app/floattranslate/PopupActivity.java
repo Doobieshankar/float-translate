@@ -22,6 +22,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -236,7 +237,7 @@ public class PopupActivity extends Activity {
         screen(R.id.write_screen, getString(R.string.write));
         text(R.id.replying_to, entry.optString("message"));
         text(R.id.write_status, "");
-        this.<EditText>findViewById(R.id.my_words).setHint(getString(R.string.my_words, Languages.name(to)));
+        this.<EditText>findViewById(R.id.my_words).setHint(getString(Arrays.asList(Languages.FRIENDS).contains(to) ? R.string.my_words_letters : R.string.my_words, Languages.name(to)));
         showReplies(R.id.written, new JSONArray());
         EditText words = findViewById(R.id.my_words);
         words.setText("");

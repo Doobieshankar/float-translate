@@ -29,6 +29,9 @@ class NativeScript {
     NativeScript(File folder) throws OrtException {
         try (OrtSession.SessionOptions options = new OrtSession.SessionOptions()) {
             options.setIntraOpNumThreads(4);
+            options.addConfigEntry("session.disable_prepacking", "1"); // less memory
+            options.setMemoryPatternOptimization(false);
+            options.setCPUArenaAllocator(false);
             encoder = env.createSession(new File(folder, Models.ENCODER.name).getPath(), options);
             decoder = env.createSession(new File(folder, Models.DECODER.name).getPath(), options);
         }
@@ -129,7 +132,7 @@ class NativeScript {
         return OnnxTensor.createTensor(env, LongBuffer.wrap(values), new long[] {1, values.length});
     }
 
-    private static Map<String, OnnxTensor> both(String name1, OnnxTensor value1, String name2, OnnxTensor value2) {
+    static Map<String, OnnxTensor> both(String name1, OnnxTensor value1, String name2, OnnxTensor value2) {
         Map<String, OnnxTensor> map = new HashMap<>();
         map.put(name1, value1);
         map.put(name2, value2);

@@ -39,13 +39,13 @@
     <string name="delete">Delete</string>
     <string name="models">Translation files</string>
     <string name="download">Download</string>
-    <string name="download_help">About 370 MB, needed once. Use Wi-Fi and keep this screen open. After that, translating works without internet.</string>
+    <string name="download_help">About %1$d MB, needed once. Use Wi-Fi and keep this screen open. After that, translating works without internet.</string>
     <string name="downloading">Downloading: %1$d%%. Keep this screen open.</string>
     <string name="downloading_languages">Almost done: getting the language files…</string>
     <string name="downloaded">Downloaded. Translating now works without internet.</string>
     <string name="download_failed">The download stopped: %1$s. Tap Download to go on from there.</string>
     <string name="not_downloaded">Open Float Translate Offline and tap Download first.</string>
-    <string name="google">Translated on your phone by Google</string>
+    <string name="google">Translated on your phone, with Google ML Kit</string>
     <string-array name="kannada_replies">
         <item>Sari|Okay</item>
         <item>Howda?|Is it so?</item>
@@ -56,4 +56,5 @@
         <item>Nanage gottilla|I don\'t know</item>
         <item>Neevu hegiddeera?|How are you?</item>
     </string-array>
+    <string name="my_words_letters">Type in English or %1$s. English letters are fine for both.</string>
 </resources>

@@ -147,7 +147,7 @@ public class MainActivity extends Activity {
             handler.post(() -> {
                 if (downloading || !from.equals(Languages.from(this)) || !to.equals(Languages.to(this))) return;
                 button.setVisibility(all ? View.GONE : View.VISIBLE);
-                status.setText(all ? getString(R.string.downloaded) : problem.isEmpty() ? getString(R.string.download_help) : problem);
+                status.setText(all ? getString(R.string.downloaded) : problem.isEmpty() ? getString(R.string.download_help, Models.missing(getFilesDir()) / 1_000_000 + 60) : problem);
                 ready(all);
             });
         }).start();

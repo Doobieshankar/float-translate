@@ -38,7 +38,7 @@ public class BubbleService extends Service {
         running = true;
         new Thread(() -> {
             try {
-                Offline.nativeScript(getApplicationContext());
+                Offline.toEnglish(getApplicationContext());
             } catch (IOException notReady) {
                 // the popup tells what is wrong
             }

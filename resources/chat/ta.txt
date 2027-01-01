@@ -1,0 +1,257 @@
+# Tamil chat words. kn.txt explains the format.
+நான் nan naa na
+எனக்கு enaku enakku yenaku
+என்னை ennai enne
+என் en ennoda ennode
+நீ ni nee
+உனக்கு unaku onaku
+உன்னை unna unnai unne
+உன் un unnoda onnoda
+நீங்கள் ninga ningal neenga
+உங்களுக்கு ungaluku ungalku
+உங்கள் unga ungal ungaloda
+நாம் nama nam
+நாங்கள் nanga nangal
+நமக்கு namaku
+அவன் avan
+அவள் ava aval
+அவர் avar avaru
+அவர்கள் avanga avunga avangal
+அவனுக்கு avanuku
+அவளுக்கு avaluku
+அவரிடம் avarkita
+என்னிடம் enkita enkitta
+உன்னிடம் unkita unkitta
+அது adu athu
+இது idu ithu
+அந்த anda antha
+இந்த inda intha
+அங்கே anga anka
+இங்கே inga
+எங்கே enga yenga engha
+என்ன enna yenna ena
+ஏன் yen yean
+எப்படி epdi eppadi epadi yepdi
+எப்போது eppo epo eppa eppodu
+இப்போது ippo ipo ippa ippodu
+அப்புறம் apram apuram appuram aprom
+எவ்வளவு evlo evalavu evvalavu
+எத்தனை ethana ettanai etana
+யார் yaru yar
+எது edu ethu
+ஆமாம் ama amam aama aamam
+இல்லை illa illai ila ilai
+இல்லையா illaya ilaya
+சரி sari seri
+வர vara
+போக poga
+ஆக ah
+கிட்ட kitta kita
+அழகாக alaga
+வேண்டும் venum vendum venu
+வேண்டுமா venuma
+வேண்டாம் venam vendam vena
+போதும் podum pothum
+தெரியும் teriyum therium
+தெரியுமா teriyuma
+தெரியாது teriyadu teriyathu theriyala teriyatu
+தெரியவில்லை teriyala teriyale
+புரிகிறது puriyudu puriyuthu
+புரியவில்லை puriyala
+முடியும் mudiyum
+முடியுமா mudiyuma
+முடியாது mudiyadu mudiyathu mudiyatu
+முடியவில்லை mudiyala
+பிடிக்கும் pidikum pudikum
+பிடித்திருக்கிறது pidichiruku pudichiruku pidiciruku
+பிடிக்கவில்லை pidikala pudikala
+கவலைப்படாதே kavalapadatha kavalapadathe
+கவலைப்படாதே kavalapadade
+நாளைக்கு nalaiku nalaki nalaikku nalaikki naliku
+நாளை nalai nala
+இன்றைக்கு inaiku innaiku inniki iniku innaikku indru
+இன்றைக்கு inaiki
+நேற்று netu nethu netru netiku nettu
+காலையில் kalaila kalaiyil kalaiyila kalayila
+மதியம் madiyam mathiyam matiyanam
+சாயங்காலம் sayangalam sayandaram sayankalam saindaram
+இரவு iravu
+இரவில் nightu
+சீக்கிரம் sikram sikiram sikrama
+மெதுவாக meduva methuva
+ரொம்ப romba rumba
+கொஞ்சம் konjam konjo konja kunjam
+நிறைய neraya niraya nerayya
+நல்ல nalla
+நன்றாக nallavae
+நல்லா இருக்கிறேன் nallaruken
+நன்றாக இருக்கிறது nallaruku
+மறுபடியும் marupadiyum marubadi
+மட்டும் matum mattum
+கூட kuda
+வேலை vela velai
+சாப்பாடு sapadu saapadu
+தண்ணீர் tani thanni
+தூக்கம் tukam
+தூக்கம் வருகிறது tukamvarudu
+வீட்டில் vitla vitula vittil
+வீட்டுக்கு vituku vitiku
+ஊருக்கு uruku
+பணம் panam
+காசு kasu
+காய்ச்சல் kaicchal kaichal
+தலைவலி talavali talaivali
+உடம்பு udambu odambu
+அம்மா amma
+அப்பா appa
+அண்ணா anna
+தம்பி tambi
+அக்கா akka
+தங்கை tangachi tangai
+நண்பர் nanbar
+நண்பா nanba
+மச்சான் machan macha
+டா da
+டி di
+பையன் paiyan payyan
+பெண் ponnu
+பெயர் peru per
+விஷயம் visayam vishayam
+நேரம் neram
+நாள் nal
+வாரம் varam
+பிறகு piragu
+மாதிரி madiri mathiri
+பற்றி pati pathi patti
+கோபம் kovam kobam
+சந்தோஷம் sandosam santosham
+உண்மை unmai unma
+பொய் poi
+நன்றி nandri nanri
+வணக்கம் vanakam
+மன்னிச்சிடு manichidu mannichudu mannichiru
+அதனால் adanala athanala
+ஆனால் ana aana anal
+என்று nu
+தானே tane
+ஒன்றும் onum onnum
+ஒன்றும் இல்லை onumilla onnumilla onumila
+பரவாயில்லை paravala paravalla paravailla paravayilla paravaillai
+வா va vaa
+வாருங்கள் vanga
+போ po
+போங்கள் ponga
+சொல்லு solu sollu
+சொல்லுங்கள் solunga sollunga
+கேளு kelu
+பார் paru
+பாருங்கள் parunga
+கொடு kudu
+கொடுங்கள் kudunga
+விடு vidu
+விடுங்கள் vidunga
+செய் sei
+பண்ணு panu pannu
+பண்ணுங்கள் panunga pannunga
+அனுப்பு anupu
+அனுப்புங்கள் anupunga
+இரு iru
+இருங்கள் irunga
+தூங்கு tungu
+பேசு pesu
+சாப்பிடு sapidu sapdu
+சாப்பிடுங்கள் sapidunga sapdunga
+ஆச்சு acu achu
+ஆயிற்றா acha
+ஆகும் agum
+ஆகிவிட்டது agiduchu aiduchu ayiduchu
+வந்துவிட்டது vandiduchu vanduchu
+போய்விட்டது poiduchu poduchu
+இருந்தது irundudu irunduchu irundhuchu
+இருக்கிறது iruku irukku irukudu
+இருக்கிறதா irukudha irukuda
+இருக்கிறாய் iruka irukka iruke irukke
+இருக்கிறீர்களா irukingala irukkingala irukinga
+சாப்பிட்டாயா saptiya sapitiya saptya sapitaya
+சாப்பிட்டீர்களா saptingala saptinga
+சாப்பிட்டேன் sapten sapiten saptuten
+தூங்கிவிட்டேன் tungiten thoongiten tungitan
+தூங்கினாயா tunginiya tungitiya
+கிளம்பிவிட்டேன் kilambiten kelambiten
+வந்துவிட்டேன் vanduten vandten
+போய்விட்டேன் poiten
+மறந்துவிட்டேன் maranduten
+= கவலை படத்த | கவலைப்படாதே
+= என்ன பண்ணுகிறாய் | என்ன செய்கிறாய்
+கவலை kavala kavalai
+படாதே padatha padathe padade
+= கவலை படாதே | கவலைப்படாதே
+= கவலை பட வேண்டாம் | கவலைப்பட வேண்டாம்
++ now ேன் en
++ now ாய் a,e,ai
++ now ாயா iya
++ now ீர்கள் inga,ingal
++ now ீர்களா ingala
++ now ார் ar
++ now ான் an
++ now ார்கள் anga
++ now ோம் om
++ now து adu,udu,uthu,athu
++ will ேன் en
++ will ாய் a
++ will ாயா iya
++ will ீர்களா ingala
++ will ீர்கள் inga
++ will ார் ar
++ will ான் an
++ will ார்கள் anga
++ will ோம் om
++ did ேன் en
++ did ாயா iya,aya
++ did ாய் a
++ did ீர்களா ingala
++ did ீர்கள் inga
++ did ார் ar
++ did ான் an
++ did ார்கள் anga
++ did ோம் om
++ to - -
++ to _வேண்டும் num,num
++ to _வேண்டுமா numa
++ to லாம் lam
++ to லாமா lama
++ to வில்லை la,lai,le
++ to ாதே ade,ada
++ to ாதீர்கள் adinga
++ to _போகிறேன் poren
++ having விட்டேன் ten
++ having விட்டாயா tiya
++ having விட்டார் tar
++ having விட்டான் tan
++ having விட்டோம் tom
++ having க்கொண்டு tu
++ having _இருக்கிறேன் ruken
+* now:பண்ணுகிற:panr,panur,pannur will:பண்ணுவ:panuv,panv did:பண்ணின:panin,pan to:பண்ண:pana having:பண்ணி:pani
+* now:செய்கிற:seir,seyar,seiar will:செய்வ:seiv did:செய்த:seid,senj to:செய்ய:seya having:செய்து:senji
+* now:இருக்கிற:iruk will:இருப்ப:irup did:இருந்த:irund to:இருக்க:iruka
+* now:வருகிற:varr,var will:வருவ:varuv did:வந்த:vand to:வர:vara having:வந்து:vandu
+* now:போகிற:por will:போவ:pov did:போன:pon to:போக:poga having:போய்:poi
+* now:சொல்கிற:solr will:சொல்வ:soluv,solv did:சொன்ன:son to:சொல்ல:sola having:சொல்லி:soli
+* now:கேட்கிற:kekr,kekur will:கேட்ப:kepp,kep did:கேட்ட:ket to:கேட்க:keka having:கேட்டு:ketu
+* now:பார்க்கிற:pakr,pakur will:பார்ப்ப:pap did:பார்த்த:pat to:பார்க்க:paka having:பார்த்து:patu
+* now:கொடுக்கிற:kudukr,kudukur will:கொடுப்ப:kudup did:கொடுத்த:kudut to:கொடுக்க:kuduka having:கொடுத்து:kudutu
+* now:எடுக்கிற:edukr,edukur will:எடுப்ப:edup did:எடுத்த:edut to:எடுக்க:eduka having:எடுத்து:edutu
+* now:சாப்பிடுகிற:sapidr,sapidur,sapdr will:சாப்பிடுவ:sapiduv did:சாப்பிட்ட:sapt,sapit to:சாப்பிட:sapida,sapda having:சாப்பிட்டு:saptu
+* now:தூங்குகிற:tungr,tungur will:தூங்குவ:tunguv did:தூங்கின:tungin to:தூங்க:tunga having:தூங்கி:tungi
+* now:பேசுகிற:pesr,pesur will:பேசுவ:pesuv did:பேசின:pesin to:பேச:pesa having:பேசி:pesi
+* now:அனுப்புகிற:anupr,anupur will:அனுப்புவ:anupuv did:அனுப்பின:anupin,anup to:அனுப்ப:anupa having:அனுப்பி:anupi
+* now:வாங்குகிற:vangr,vangur will:வாங்குவ:vanguv did:வாங்கின:vangin to:வாங்க:vanga having:வாங்கி:vangi
+* now:படிக்கிற:padikr,padikur will:படிப்ப:padip did:படித்த:padic to:படிக்க:padika having:படித்து:padicu
+* now:நினைக்கிற:nenaikr,ninaikr,nenaikur will:நினைப்ப:nenaip did:நினைத்த:nenac,ninac to:நினைக்க:nenaika having:நினைத்து:nenacu
+* now:மறக்கிற:marakr will:மறப்ப:marap did:மறந்த:marand to:மறக்க:maraka having:மறந்து:marandu
+* now:விடுகிற:vidr,vidur will:விடுவ:viduv did:விட்ட:vit to:விட:vida having:விட்டு:vitu
+* now:கூப்பிடுகிற:kupidr,kupidur will:கூப்பிடுவ:kupiduv did:கூப்பிட்ட:kupit to:கூப்பிட:kupida having:கூப்பிட்டு:kupitu
+* now:போடுகிற:podr,podur will:போடுவ:poduv did:போட்ட:pot to:போட:poda having:போட்டு:potu
+* now:கிளம்புகிற:kilambr,kelambr,kilambur will:கிளம்புவ:kilambuv did:கிளம்பின:kilambin to:கிளம்ப:kilamba,kelamba having:கிளம்பி:kilambi
+* now:காத்திருக்கிற:katiruk,katutiruk will:காத்திருப்ப:katirup did:காத்திருந்த:katirund to:காத்திருக்க:katiruka
+* now:நம்புகிற:nambr,nambur will:நம்புவ:nambuv did:நம்பின:nambin to:நம்ப:namba having:நம்பி:nambi
