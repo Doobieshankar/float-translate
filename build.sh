@@ -8,6 +8,12 @@ JAR="$SDK/platforms/android-34/android.jar"
 KEY="$HOME/.android/debug.keystore"
 
 rm -rf build && mkdir -p build/gen build/classes
+# Self-check. Android has org.json built in, but a laptop needs its jar: JSON_JAR=/path/to/json.jar ./build.sh
+if [ -n "${JSON_JAR:-}" ]; then
+    javac -nowarn -cp "$JSON_JAR:$JAR" -d build/test src/app/floattranslate/Gemini.java src/app/floattranslate/History.java test/GeminiTest.java
+    java -cp "build/test:$JSON_JAR" app.floattranslate.GeminiTest
+fi
+
 "$TOOLS/aapt2" compile --dir res -o build/res.zip
 "$TOOLS/aapt2" link -I "$JAR" --manifest AndroidManifest.xml \
     --rename-manifest-package app.floattranslate.gemini --java build/gen -o build/app.zip build/res.zip

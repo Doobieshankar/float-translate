@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" style="@style/Wide"
+    android:orientation="vertical" android:paddingTop="12dp" android:paddingBottom="12dp"
+    android:background="?android:attr/selectableItemBackground">
+    <TextView android:id="@+id/row_message" style="@style/Small" android:maxLines="2" android:ellipsize="end" />
+    <TextView android:id="@+id/row_translation" style="@style/Label" android:maxLines="3" android:ellipsize="end" />
+    <TextView android:id="@+id/row_note" style="@style/Small" android:textColor="@color/blue"
+        android:maxLines="1" android:ellipsize="end" />
+</LinearLayout>

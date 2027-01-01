@@ -22,13 +22,16 @@ On the free tier, Google may use the text you translate to improve its products.
 1. Choose the language your friends write in and the language you want.
 2. Tap **Start** and allow **Display over other apps**.
 3. In any chat, long-press a message and tap **Copy**, then tap the floating button.
+4. Read the translation and tap one of the three reply ideas to copy it, or write your own. Replies follow your friend's way of typing.
+5. The clock icon shows your last 10 messages.
 
 Requires Android 8.0 or newer.
 
 ## Permissions and privacy
 
 - The app does not use an accessibility service or screen capture, so it cannot read your screen.
-- Copied text is sent to Google only when you tap the button or its notification. Text marked as a password is skipped.
+- Text is sent to Google only when you tap the button, its notification, or ask for a translation. Text marked as a password is skipped.
+- The last 10 messages are saved on the phone. They are sent along with each request so that replies match your style. The bin icon deletes them.
 
 ## Build
 
@@ -38,9 +41,12 @@ You need a JDK (11 or newer) and the Android SDK with platform 34 and build-tool
 ./build.sh
 ```
 
+To run the self-check as well, point it to an `org.json` jar: `JSON_JAR=/path/to/json.jar ./build.sh`
+
 This creates `float-translate-gemini.apk`. It installs next to the Google Translate version.
 
 ## Known limits
 
 - Slang and unusual spellings can come out wrong.
+- All chats share one list of 10 messages, so reply styles mix if you use it with several friends.
 - The free tier limits how many messages you can translate.

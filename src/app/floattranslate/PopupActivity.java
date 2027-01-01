@@ -5,26 +5,37 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.ViewGroup.LayoutParams;
-import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import org.json.JSONArray;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.io.IOException;
 
 public class PopupActivity extends Activity {
-    private String from, to, target;
-    private String friendsMessage = "";
-    private boolean replying;
+    private static final int[] SCREENS = {R.id.message_screen, R.id.write_screen, R.id.history_screen};
+
+    private interface Work {
+        JSONObject run() throws IOException, JSONException;
+    }
+
+    private interface Done {
+        void with(JSONObject answer);
+    }
+
+    private String from, to;
+    private JSONObject entry;
     private boolean readClipboard = true;
     private int request;
-    private EditText message;
-    private TextView result;
-    private View copy;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -32,107 +43,241 @@ public class PopupActivity extends Activity {
         setContentView(R.layout.popup);
         getWindow().setLayout(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         getWindow().setGravity(Gravity.BOTTOM);
-        message = findViewById(R.id.message);
-        result = findViewById(R.id.result);
-        copy = findViewById(R.id.copy);
 
-        from = Languages.from(this);
-        to = Languages.to(this);
-        button(R.id.to, Languages.name(to), () -> read(to));
-        button(R.id.english, Languages.name("en"), () -> read("en"));
-        if (to.equals("en")) findViewById(R.id.english).setVisibility(View.GONE);
-        button(R.id.reply, getString(R.string.reply, Languages.name(from)), this::startReply);
-        if (from.equals(Languages.DETECT)) findViewById(R.id.reply).setVisibility(View.GONE);
-        button(R.id.close, getString(R.string.close), this::finish);
-        button(R.id.translate, getString(R.string.translate), this::translate);
-        button(R.id.copy, getString(R.string.copy), () -> getSystemService(ClipboardManager.class)
-                .setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), result.getText())));
+        onClick(R.id.close, this::finish);
+        onClick(R.id.back, this::showMessage);
+        onClick(R.id.history, this::showHistory);
+        onClick(R.id.clear, () -> {
+            History.clear(this);
+            entry = null;
+            showHistory();
+        });
+        onClick(R.id.again, () -> translate(entry.optString("message")));
+        onClick(R.id.write, this::showWrite);
+        onClick(R.id.translate, this::translateMyWords);
     }
 
-    private void button(int id, String label, Runnable action) {
-        Button button = findViewById(id);
-        button.setText(label);
-        button.setOnClickListener(v -> action.run());
+    private void onClick(int id, Runnable action) {
+        findViewById(id).setOnClickListener(v -> action.run());
+    }
+
+    private void text(int id, CharSequence text) {
+        TextView view = findViewById(id);
+        view.setText(text);
+        view.setVisibility(text.length() == 0 ? View.GONE : View.VISIBLE);
+    }
+
+    private void visible(int id, boolean visible) {
+        findViewById(id).setVisibility(visible ? View.VISIBLE : View.GONE);
+    }
+
+    private void screen(int shown, String title) {
+        for (int id : SCREENS) visible(id, id == shown);
+        text(R.id.title, title);
+        visible(R.id.back, shown != R.id.message_screen && entry != null);
+        visible(R.id.history, shown == R.id.message_screen);
+        visible(R.id.clear, shown == R.id.history_screen && History.all(this).length() > 0);
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (findViewById(R.id.back).getVisibility() == View.VISIBLE) showMessage();
+        else super.onBackPressed();
     }
 
     @Override
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         readClipboard = true;
-        if (hasWindowFocus()) translateClipboard();
+        if (hasWindowFocus()) openClipboard();
     }
 
     // Android 10+ only lets an app read the clipboard while its window has focus.
     @Override
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
-        if (hasFocus && readClipboard) translateClipboard();
+        if (hasFocus && readClipboard) openClipboard();
     }
 
-    private void translateClipboard() {
+    private void openClipboard() {
         readClipboard = false;
+        from = Languages.from(this);
+        to = Languages.to(this);
         ClipData clip = getSystemService(ClipboardManager.class).getPrimaryClip();
         // "android.content.extra.IS_SENSITIVE" is how password managers mark a copied password.
         boolean secret = clip != null && clip.getDescription().getExtras() != null
                 && clip.getDescription().getExtras().getBoolean("android.content.extra.IS_SENSITIVE");
         CharSequence copied = clip == null || secret || clip.getItemCount() == 0 ? null : clip.getItemAt(0).getText();
-        friendsMessage = copied == null ? "" : copied.toString().trim();
-        message.setText(friendsMessage);
-        read(to);
+        String message = copied == null ? "" : copied.toString().trim();
+        if (message.isEmpty()) {
+            showHistory();
+            return;
+        }
+        entry = History.find(History.all(this), message, from, to);
+        if (entry != null) showMessage();
+        else translate(message);
     }
 
-    private void read(String language) {
-        if (replying) message.setText(friendsMessage);
-        replying = false;
-        target = language;
-        translate();
+    // Screen 1: the message, its translation and reply ideas.
+
+    private void translate(String message) {
+        JSONArray saved = History.all(this);
+        JSONArray friendMessages = History.samples(saved, "message", from, message);
+        JSONArray myReplies = History.samples(saved, "copied", from, message);
+        JSONObject before = History.find(saved, message, from, to);
+        entry = newEntry(message, before == null ? "" : before.optString("copied"));
+        showMessage();
+        text(R.id.status, getString(R.string.translating));
+        visible(R.id.again, false);
+        JSONObject mine = entry;
+        ask(R.id.status, () -> {
+            JSONObject answer = Gemini.read(key(), Languages.englishName(from), Languages.englishName(to),
+                    message, friendMessages, myReplies);
+            mine.put("translation", answer.getString("translation")).put("replies", answer.getJSONArray("replies"));
+            History.save(getApplicationContext(), mine); // saved here so that closing the popup early loses nothing
+            return mine;
+        }, answer -> showMessage(), () -> visible(R.id.again, true));
     }
 
-    private void startReply() {
+    private JSONObject newEntry(String message, String copied) {
+        try {
+            return new JSONObject().put("message", message).put("from", from).put("to", to)
+                    .put("time", System.currentTimeMillis()).put("copied", copied);
+        } catch (JSONException e) {
+            throw new AssertionError(e);
+        }
+    }
+
+    private void showMessage() {
         request++;
-        replying = true;
-        target = from;
-        message.setText("");
-        message.requestFocus();
-        show(getString(R.string.type_reply, Languages.name(from)), false);
+        String translation = entry.optString("translation");
+        String friendsLanguage = from.equals(Languages.DETECT) ? getString(R.string.detect) : Languages.name(from);
+        screen(R.id.message_screen, getString(R.string.direction, friendsLanguage, Languages.name(to)));
+        text(R.id.message, entry.optString("message"));
+        text(R.id.translation, translation);
+        text(R.id.status, "");
+        visible(R.id.again, true);
+        this.<TextView>findViewById(R.id.again).setText(translation.isEmpty() ? R.string.try_again : R.string.new_ideas);
+        JSONArray replies = entry.optJSONArray("replies");
+        showReplies(R.id.replies, replies == null ? new JSONArray() : replies);
+        visible(R.id.replies_label, replies != null && replies.length() > 0);
+        visible(R.id.write, !translation.isEmpty());
     }
 
-    private void translate() {
-        int mine = ++request;
-        String words = message.getText().toString().trim();
-        String key = Languages.saved(this).getString("key", "");
-        if (key.isEmpty()) {
-            show(getString(R.string.no_key), false);
-            return;
+    private void showReplies(int id, JSONArray replies) {
+        ViewGroup list = findViewById(id);
+        list.removeAllViews();
+        for (int i = 0; i < replies.length(); i++) {
+            JSONObject reply = replies.optJSONObject(i);
+            if (reply == null) continue;
+            String words = reply.optString("text");
+            View card = getLayoutInflater().inflate(R.layout.reply, list, false);
+            card.<TextView>findViewById(R.id.reply_text).setText(words);
+            card.<TextView>findViewById(R.id.reply_meaning).setText(reply.optString("meaning"));
+            boolean used = words.equals(entry.optString("copied"));
+            card.setBackgroundResource(used ? R.drawable.reply_used : R.drawable.reply);
+            card.<ImageView>findViewById(R.id.reply_icon).setImageResource(used ? R.drawable.check : R.drawable.copy);
+            card.setOnClickListener(v -> copy(words));
+            list.addView(card);
         }
+    }
+
+    private void copy(String words) {
+        getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), words));
+        try {
+            entry.put("copied", words);
+        } catch (JSONException e) {
+            throw new AssertionError(e);
+        }
+        History.save(this, entry);
+        Toast.makeText(this, R.string.copied, Toast.LENGTH_LONG).show();
+        finish();
+    }
+
+    // Screen 2: your own words, in your friend's style.
+
+    private void showWrite() {
+        request++;
+        screen(R.id.write_screen, getString(R.string.write));
+        text(R.id.replying_to, entry.optString("message"));
+        text(R.id.write_status, "");
+        showReplies(R.id.written, new JSONArray());
+        EditText words = findViewById(R.id.my_words);
+        words.setText("");
+        words.requestFocus();
+    }
+
+    private void translateMyWords() {
+        String words = this.<EditText>findViewById(R.id.my_words).getText().toString().trim();
         if (words.isEmpty()) {
-            show(getString(R.string.nothing_copied), false);
+            text(R.id.write_status, getString(R.string.type_first));
             return;
         }
-        String instruction = replying
-                ? Gemini.replyInstruction(Languages.englishName(target), friendsMessage)
-                : Gemini.readInstruction(Languages.englishName(from), Languages.englishName(target));
-        show(getString(R.string.translating), false);
-        new Thread(() -> {
-            String shown;
-            boolean worked = false;
-            try {
-                shown = Gemini.translate(key, instruction, words);
-                worked = true;
-            } catch (IOException | JSONException | IllegalArgumentException e) {
-                shown = getString(R.string.failed, e.getMessage());
-            }
-            String text = shown;
-            boolean ok = worked;
-            runOnUiThread(() -> {
-                if (mine == request) show(text, ok);
-            });
-        }).start();
+        String message = entry.optString("message");
+        JSONArray friendMessages = History.samples(History.all(this), "message", from, message);
+        text(R.id.write_status, getString(R.string.translating));
+        showReplies(R.id.written, new JSONArray());
+        ask(R.id.write_status, () -> Gemini.write(key(), Languages.englishName(from), Languages.englishName(to),
+                words, message, friendMessages), answer -> {
+            text(R.id.write_status, "");
+            showReplies(R.id.written, new JSONArray().put(answer));
+        }, () -> { });
     }
 
-    private void show(String text, boolean isTranslation) {
-        result.setText(text);
-        copy.setVisibility(isTranslation ? View.VISIBLE : View.GONE);
+    // Screen 3: the last messages.
+
+    private void showHistory() {
+        request++;
+        JSONArray messages = History.all(this);
+        screen(R.id.history_screen, getString(R.string.history));
+        text(R.id.history_hint, getString(messages.length() == 0 ? R.string.history_empty : R.string.history_hint));
+        ViewGroup list = findViewById(R.id.messages);
+        list.removeAllViews();
+        for (int i = 0; i < messages.length(); i++) {
+            JSONObject saved = messages.optJSONObject(i);
+            View row = getLayoutInflater().inflate(R.layout.history_row, list, false);
+            row.<TextView>findViewById(R.id.row_message).setText(saved.optString("message"));
+            row.<TextView>findViewById(R.id.row_translation).setText(saved.optString("translation"));
+            String copied = saved.optString("copied");
+            row.<TextView>findViewById(R.id.row_note).setText(copied.isEmpty()
+                    ? DateUtils.getRelativeTimeSpanString(saved.optLong("time")) : getString(R.string.you_copied, copied));
+            row.setOnClickListener(v -> {
+                entry = saved;
+                from = saved.optString("from");
+                to = saved.optString("to");
+                showMessage();
+            });
+            list.addView(row);
+        }
+    }
+
+    // Asking Gemini, for screens 1 and 2.
+
+    private String key() {
+        return Languages.saved(this).getString("key", "");
+    }
+
+    private void ask(int status, Work work, Done done, Runnable failed) {
+        int mine = ++request;
+        if (key().isEmpty()) {
+            text(status, getString(R.string.no_key));
+            failed.run();
+            return;
+        }
+        new Thread(() -> {
+            try {
+                JSONObject answer = work.run();
+                runOnUiThread(() -> {
+                    if (mine == request) done.with(answer);
+                });
+            } catch (IOException | JSONException | IllegalArgumentException e) {
+                runOnUiThread(() -> {
+                    if (mine != request) return;
+                    text(status, getString(R.string.failed, e.getMessage()));
+                    failed.run();
+                });
+            }
+        }).start();
     }
 
     @Override
