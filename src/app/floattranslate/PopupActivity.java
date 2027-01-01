@@ -1,9 +1,11 @@
 package app.floattranslate;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.database.SQLException;
 import android.os.Bundle;
 import android.text.format.DateUtils;
 import android.view.Gravity;
@@ -38,6 +40,7 @@ public class PopupActivity extends Activity {
     private JSONObject entry;
     private boolean readClipboard = true;
     private int request;
+    private int page;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -49,11 +52,16 @@ public class PopupActivity extends Activity {
         onClick(R.id.close, this::finish);
         onClick(R.id.back, this::showMessage);
         onClick(R.id.history, this::showHistory);
-        onClick(R.id.clear, () -> {
-            History.clear(this);
-            entry = null;
-            showHistory();
-        });
+        onClick(R.id.newer, () -> turnTo(page - 1));
+        onClick(R.id.older, () -> turnTo(page + 1));
+        onClick(R.id.clear, () -> new AlertDialog.Builder(this)
+                .setMessage(getString(R.string.clear_question, History.count(this)))
+                .setNegativeButton(R.string.keep, null)
+                .setPositiveButton(R.string.delete, (dialog, button) -> {
+                    History.clear(this);
+                    entry = null;
+                    turnTo(0);
+                }).show());
         onClick(R.id.again, () -> translate(entry.optString("message")));
         onClick(R.id.write, this::showWrite);
         onClick(R.id.translate, this::translateMyWords);
@@ -78,7 +86,7 @@ public class PopupActivity extends Activity {
         text(R.id.title, title);
         visible(R.id.back, shown != R.id.message_screen && entry != null);
         visible(R.id.history, shown == R.id.message_screen);
-        visible(R.id.clear, shown == R.id.history_screen && History.all(this).length() > 0);
+        visible(R.id.clear, shown == R.id.history_screen && History.count(this) > 0);
     }
 
     @Override
@@ -103,6 +111,7 @@ public class PopupActivity extends Activity {
 
     private void openClipboard() {
         readClipboard = false;
+        page = 0;
         from = Languages.from(this);
         to = Languages.to(this);
         ClipData clip = getSystemService(ClipboardManager.class).getPrimaryClip();
@@ -115,7 +124,7 @@ public class PopupActivity extends Activity {
             showHistory();
             return;
         }
-        entry = History.find(History.all(this), message, from, to);
+        entry = History.find(this, message, from, to);
         if (entry != null) showMessage();
         else translate(message);
     }
@@ -123,17 +132,15 @@ public class PopupActivity extends Activity {
     // Screen 1: the message, its translation and reply ideas.
 
     private void translate(String message) {
-        JSONArray saved = History.all(this);
-        JSONArray friendMessages = History.samples(saved, "message", from, message);
-        JSONArray myReplies = History.samples(saved, "copied", from, message);
-        JSONObject before = History.find(saved, message, from, to);
-        entry = newEntry(message, before == null ? "" : before.optString("copied"));
+        JSONArray friendMessages = History.friendMessages(this, from, message);
+        JSONArray myReplies = History.myReplies(this, from, message);
+        entry = newEntry(message); // translating again adds an entry, so earlier ideas are kept
         showMessage();
         text(R.id.status, getString(R.string.translating));
         visible(R.id.again, false);
         JSONObject mine = entry;
         ask(R.id.status, () -> {
-            JSONObject answer = Gemini.read(key(), Languages.englishName(from), Languages.englishName(to),
+            JSONObject answer = Gemini.read(key("key"), key("groq"), Languages.englishName(from), Languages.englishName(to),
                     message, friendMessages, myReplies);
             mine.put("translation", answer.getString("translation")).put("replies", answer.getJSONArray("replies"));
             History.save(getApplicationContext(), mine); // saved here so that closing the popup early loses nothing
@@ -141,10 +148,10 @@ public class PopupActivity extends Activity {
         }, answer -> showMessage(), () -> visible(R.id.again, true));
     }
 
-    private JSONObject newEntry(String message, String copied) {
+    private JSONObject newEntry(String message) {
         try {
             return new JSONObject().put("message", message).put("from", from).put("to", to)
-                    .put("time", System.currentTimeMillis()).put("copied", copied);
+                    .put("time", System.currentTimeMillis()).put("copied", "");
         } catch (JSONException e) {
             throw new AssertionError(e);
         }
@@ -216,23 +223,35 @@ public class PopupActivity extends Activity {
             return;
         }
         String message = entry.optString("message");
-        JSONArray friendMessages = History.samples(History.all(this), "message", from, message);
+        JSONArray friendMessages = History.friendMessages(this, from, message);
         text(R.id.write_status, getString(R.string.translating));
         showReplies(R.id.written, new JSONArray());
-        ask(R.id.write_status, () -> Gemini.write(key(), Languages.englishName(from), Languages.englishName(to),
+        ask(R.id.write_status, () -> Gemini.write(key("key"), key("groq"), Languages.englishName(from), Languages.englishName(to),
                 words, message, friendMessages), answer -> {
             text(R.id.write_status, "");
             showReplies(R.id.written, new JSONArray().put(answer));
         }, () -> { });
     }
 
-    // Screen 3: the last messages.
+    // Screen 3: every saved message, 10 at a time.
+
+    private void turnTo(int newPage) {
+        page = newPage;
+        showHistory();
+        findViewById(R.id.scroll).scrollTo(0, 0);
+    }
 
     private void showHistory() {
         request++;
-        JSONArray messages = History.all(this);
+        JSONArray messages = History.page(this, page);
+        int count = History.count(this);
+        int first = page * History.PAGE;
         screen(R.id.history_screen, getString(R.string.history));
-        text(R.id.history_hint, getString(messages.length() == 0 ? R.string.history_empty : R.string.history_hint));
+        text(R.id.history_hint, count == 0 ? getString(R.string.history_empty)
+                : getString(R.string.history_hint, first + 1, first + messages.length(), count));
+        visible(R.id.pages, count > History.PAGE);
+        findViewById(R.id.newer).setVisibility(page > 0 ? View.VISIBLE : View.INVISIBLE);
+        findViewById(R.id.older).setVisibility(first + messages.length() < count ? View.VISIBLE : View.INVISIBLE);
         ViewGroup list = findViewById(R.id.messages);
         list.removeAllViews();
         for (int i = 0; i < messages.length(); i++) {
@@ -253,15 +272,15 @@ public class PopupActivity extends Activity {
         }
     }
 
-    // Asking Gemini, for screens 1 and 2.
+    // Asking for a translation, for screens 1 and 2.
 
-    private String key() {
-        return Languages.saved(this).getString("key", "");
+    private String key(String name) {
+        return Languages.saved(this).getString(name, "");
     }
 
     private void ask(int status, Work work, Done done, Runnable failed) {
         int mine = ++request;
-        if (key().isEmpty()) {
+        if (key("key").isEmpty() && key("groq").isEmpty()) {
             text(status, getString(R.string.no_key));
             failed.run();
             return;
@@ -272,11 +291,12 @@ public class PopupActivity extends Activity {
                 runOnUiThread(() -> {
                     if (mine == request) done.with(answer);
                 });
-            } catch (IOException | JSONException | IllegalArgumentException e) {
+            } catch (IOException | JSONException | IllegalArgumentException | SQLException e) {
                 runOnUiThread(() -> {
                     if (mine != request) return;
                     text(status, e instanceof SocketTimeoutException ? getString(R.string.too_slow)
                             : e instanceof UnknownHostException ? getString(R.string.offline)
+                            : e instanceof Gemini.Refused && ((Gemini.Refused) e).mayWorkLater() ? getString(R.string.busy, e.getMessage())
                             : getString(R.string.failed, e.getMessage()));
                     failed.run();
                 });

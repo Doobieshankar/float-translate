@@ -33,6 +33,7 @@ public class MainActivity extends Activity {
         languagePicker(R.id.to, to, "to", Languages.to(this));
 
         this.<TextView>findViewById(R.id.key).setText(Languages.saved(this).getString("key", ""));
+        this.<TextView>findViewById(R.id.groq).setText(Languages.saved(this).getString("groq", ""));
 
         findViewById(R.id.toggle).setOnClickListener(v -> {
             if (BubbleService.running) {
@@ -89,7 +90,8 @@ public class MainActivity extends Activity {
     protected void onPause() {
         super.onPause();
         String key = this.<TextView>findViewById(R.id.key).getText().toString().trim();
-        Languages.saved(this).edit().putString("key", key).apply();
+        String groq = this.<TextView>findViewById(R.id.groq).getText().toString().trim();
+        Languages.saved(this).edit().putString("key", key).putString("groq", groq).apply();
     }
 
     private void show(boolean on) {

@@ -16,7 +16,7 @@
             android:contentDescription="@string/close" />
     </LinearLayout>
 
-    <ScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="wrap_content">
         <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:paddingStart="16dp" android:paddingEnd="16dp" android:paddingBottom="16dp">
 
@@ -52,6 +52,12 @@
                 android:visibility="gone">
                 <TextView android:id="@+id/history_hint" style="@style/Small" />
                 <LinearLayout android:id="@+id/messages" style="@style/Wide" android:orientation="vertical" />
+                <LinearLayout android:id="@+id/pages" style="@style/Wide">
+                    <Button android:id="@+id/newer" style="@style/TextButton" android:layout_width="0dp"
+                        android:layout_weight="1" android:text="@string/newer" />
+                    <Button android:id="@+id/older" style="@style/TextButton" android:layout_width="0dp"
+                        android:layout_weight="1" android:text="@string/older" />
+                </LinearLayout>
             </LinearLayout>
         </FrameLayout>
     </ScrollView>

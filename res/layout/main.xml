@@ -21,6 +21,10 @@
             <EditText android:id="@id/key" style="@style/Wide" android:inputType="textPassword"
                 android:importantForAutofill="no" android:hint="@string/key_hint" android:minHeight="48dp" />
             <TextView style="@style/Body" android:autoLink="web" android:text="@string/key_help" />
+            <TextView style="@style/Label" android:layout_marginTop="16dp" android:text="@string/groq" android:labelFor="@+id/groq" />
+            <EditText android:id="@id/groq" style="@style/Wide" android:inputType="textPassword"
+                android:importantForAutofill="no" android:hint="@string/key_hint" android:minHeight="48dp" />
+            <TextView style="@style/Body" android:autoLink="web" android:text="@string/groq_help" />
         </LinearLayout>
 
         <Button android:id="@+id/toggle" style="@style/MainButton" android:layout_marginTop="24dp" />

@@ -9,7 +9,7 @@ It was made for friends who type Kannada in English letters ("hegitheera?"), and
 | Branch | Translates with | Needs |
 |---|---|---|
 | `main`, `google-translate` | The Google Translate website, in a popup | Internet |
-| `gemini` | The Gemini API | Internet and your own free API key |
+| `gemini` | The Gemini API, with Groq as an optional backup | Internet and your own free API key |
 
 ## Gemini key
 
@@ -17,21 +17,27 @@ Create a free key at https://aistudio.google.com/apikey and paste it into the ap
 
 On the free tier, Google may use the text you translate to improve its products. See the [Gemini API pricing page](https://ai.google.dev/gemini-api/docs/pricing).
 
+## More free messages
+
+The app tries several models and moves to the next when one is busy or used up. Each has its own daily limit. On the free tiers in January 2027 these were about 20 messages each for Gemini Helium, 3.8 Flash and 3.6 Flash, and 500 for Gemini 3.5 Flash-Lite.
+
+For 100 more from another company, create a free key at https://console.groq.com/keys and paste it into the second key field. Your limits can differ: see [Gemini](https://aistudio.google.com/rate-limit) and [Groq](https://console.groq.com/docs/rate-limits).
+
 ## Use it
 
 1. Choose the language your friends write in and the language you want.
 2. Tap **Start** and allow **Display over other apps**.
 3. In any chat, long-press a message and tap **Copy**, then tap the floating button.
 4. Read the translation and tap one of the three reply ideas to copy it, or write your own. Replies follow your friend's way of typing.
-5. The clock icon shows your last 10 messages.
+5. The clock icon shows every message with its reply ideas, 10 per page.
 
 Requires Android 8.0 or newer.
 
 ## Permissions and privacy
 
 - The app does not use an accessibility service or screen capture, so it cannot read your screen.
-- Text is sent to Google only when you tap the button, its notification, or ask for a translation. Text marked as a password is skipped.
-- The last 10 messages are saved on the phone. They are sent along with each request so that replies match your style. The bin icon deletes them.
+- Text is sent to Google, or to Groq if you added its key, only when you tap the button, its notification, or ask for a translation. Text marked as a password is skipped.
+- All messages are saved on the phone until you delete them with the bin icon or uninstall the app. Up to 10 earlier messages and 10 of your replies are sent along with each request so that replies match your style.
 
 ## Build
 
@@ -41,12 +47,12 @@ You need a JDK (11 or newer) and the Android SDK with platform 34 and build-tool
 ./build.sh
 ```
 
-To run the self-check as well, point it to an `org.json` jar: `JSON_JAR=/path/to/json.jar ./build.sh`
+To run the self-check as well, you also need Python 3 and an `org.json` jar: `JSON_JAR=/path/to/json.jar ./build.sh`
 
 This creates `float-translate-gemini.apk`. It installs next to the Google Translate version.
 
 ## Known limits
 
 - Slang and unusual spellings can come out wrong.
-- All chats share one list of 10 messages, so reply styles mix if you use it with several friends.
+- All chats share one history, so reply styles mix if you use it with several friends.
 - The free tier limits how many messages you can translate.
