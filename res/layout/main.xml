@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="24dp">
+
+        <ImageView android:layout_width="56dp" android:layout_height="56dp"
+            android:src="@drawable/icon" android:importantForAccessibility="no" />
+        <TextView style="@style/Title" android:layout_marginTop="16dp" android:text="@string/app_name" />
+        <TextView android:id="@+id/status" style="@style/Body" android:layout_marginTop="4dp" />
+
+        <LinearLayout style="@style/Card" android:layout_marginTop="24dp">
+            <TextView style="@style/Label" android:text="@string/from" android:labelFor="@+id/from" />
+            <Spinner android:id="@id/from" style="@style/Picker" />
+            <TextView style="@style/Label" android:layout_marginTop="12dp" android:text="@string/to" android:labelFor="@+id/to" />
+            <Spinner android:id="@id/to" style="@style/Picker" />
+        </LinearLayout>
+
+        <Button android:id="@+id/toggle" style="@style/MainButton" android:layout_marginTop="24dp" />
+
+        <TextView style="@style/Label" android:layout_marginTop="32dp" android:text="@string/how_title" />
+        <TextView style="@style/Body" android:layout_marginTop="8dp" android:text="@string/how" />
+        <TextView style="@style/Body" android:layout_marginTop="16dp" android:text="@string/privacy" />
+    </LinearLayout>
+</ScrollView>
