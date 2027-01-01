@@ -19,6 +19,11 @@ class Languages {
         return Locale.forLanguageTag(code).getDisplayName();
     }
 
+    // For the prompt: the phone's own language may not be English.
+    static String englishName(String code) {
+        return code.equals(DETECT) ? "a language you should detect" : Locale.forLanguageTag(code).getDisplayName(Locale.ENGLISH);
+    }
+
     static String[] codesByName() {
         String[] sorted = CODES.clone();
         Arrays.sort(sorted, (a, b) -> name(a).compareToIgnoreCase(name(b)));

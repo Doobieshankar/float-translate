@@ -5,71 +5,54 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.SystemClock;
 import android.view.Gravity;
+import android.view.View;
 import android.view.ViewGroup.LayoutParams;
-import android.webkit.WebResourceRequest;
-import android.webkit.WebView;
-import android.webkit.WebViewClient;
 import android.widget.Button;
-import android.widget.LinearLayout;
-import android.widget.Toast;
+import android.widget.EditText;
+import android.widget.TextView;
 
-import org.json.JSONArray;
 import org.json.JSONException;
 
-public class PopupActivity extends Activity {
-    // The page's own copies of the typed text and of the English result; null until the result is there.
-    private static final String SOURCE_AND_ENGLISH = "(function () {"
-            + "var source = document.querySelector('textarea'), english = document.querySelector('textarea[lang=en]');"
-            + "return english && english.value ? [source.value, english.value] : null; })()";
+import java.io.IOException;
 
-    private WebView web;
-    private int request;
-    private String from;
-    private String text = "";
+public class PopupActivity extends Activity {
+    private String from, to, target;
+    private String friendsMessage = "";
+    private boolean replying;
     private boolean readClipboard = true;
+    private int request;
+    private EditText message;
+    private TextView result;
+    private View copy;
 
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
-        LinearLayout buttons = new LinearLayout(this);
-        from = Languages.from(this);
-        String to = Languages.to(this);
-        addButton(buttons, Languages.name(to), () -> read(to));
-        if (!to.equals("en")) addButton(buttons, Languages.name("en"), () -> read("en"));
-        if (!from.equals(Languages.DETECT)) {
-            addButton(buttons, getString(R.string.reply, Languages.name(from)), () -> load("auto", from, ""));
-        }
-        addButton(buttons, getString(R.string.close), this::finish);
-
-        web = new WebView(this);
-        web.getSettings().setJavaScriptEnabled(true);
-        web.getSettings().setDomStorageEnabled(true);
-        web.setWebViewClient(new WebViewClient() {
-            @Override
-            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
-                String host = request.getUrl().getHost();
-                boolean google = "https".equals(request.getUrl().getScheme()) && host != null && host.endsWith(".google.com");
-                return !google;
-            }
-        });
-
-        LinearLayout page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
-        page.addView(buttons);
-        page.addView(web, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
-        setContentView(page);
-        getWindow().setLayout(LayoutParams.MATCH_PARENT, getResources().getDisplayMetrics().heightPixels * 3 / 4);
+        setContentView(R.layout.popup);
+        getWindow().setLayout(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
         getWindow().setGravity(Gravity.BOTTOM);
+        message = findViewById(R.id.message);
+        result = findViewById(R.id.result);
+        copy = findViewById(R.id.copy);
+
+        from = Languages.from(this);
+        to = Languages.to(this);
+        button(R.id.to, Languages.name(to), () -> read(to));
+        button(R.id.english, Languages.name("en"), () -> read("en"));
+        if (to.equals("en")) findViewById(R.id.english).setVisibility(View.GONE);
+        button(R.id.reply, getString(R.string.reply, Languages.name(from)), this::startReply);
+        if (from.equals(Languages.DETECT)) findViewById(R.id.reply).setVisibility(View.GONE);
+        button(R.id.close, getString(R.string.close), this::finish);
+        button(R.id.translate, getString(R.string.translate), this::translate);
+        button(R.id.copy, getString(R.string.copy), () -> getSystemService(ClipboardManager.class)
+                .setPrimaryClip(ClipData.newPlainText(getString(R.string.app_name), result.getText())));
     }
 
-    private void addButton(LinearLayout row, String label, Runnable action) {
-        Button button = new Button(this, null, android.R.attr.borderlessButtonStyle);
+    private void button(int id, String label, Runnable action) {
+        Button button = findViewById(id);
         button.setText(label);
-        button.setAllCaps(false);
         button.setOnClickListener(v -> action.run());
-        row.addView(button, new LinearLayout.LayoutParams(0, LayoutParams.MATCH_PARENT, 1));
     }
 
     @Override
@@ -93,53 +76,68 @@ public class PopupActivity extends Activity {
         boolean secret = clip != null && clip.getDescription().getExtras() != null
                 && clip.getDescription().getExtras().getBoolean("android.content.extra.IS_SENSITIVE");
         CharSequence copied = clip == null || secret || clip.getItemCount() == 0 ? null : clip.getItemAt(0).getText();
-        text = copied == null ? "" : TranslateUrl.withoutEmoji(copied.toString());
-        if (text.isEmpty()) Toast.makeText(this, R.string.nothing_copied, Toast.LENGTH_LONG).show();
-        if (text.length() > TranslateUrl.MAX_CHARS) Toast.makeText(this, R.string.too_long, Toast.LENGTH_LONG).show();
-        text = TranslateUrl.cut(text);
-        read(Languages.to(this));
+        friendsMessage = copied == null ? "" : copied.toString().trim();
+        message.setText(friendsMessage);
+        read(to);
     }
 
-    private void read(String to) {
-        boolean throughEnglish = TranslateUrl.throughEnglish(from, to) && !text.isEmpty();
-        load(from, throughEnglish ? "en" : to, text);
-        if (throughEnglish) continueFromEnglish(request, to, "", SystemClock.uptimeMillis() + 20_000);
+    private void read(String language) {
+        if (replying) message.setText(friendsMessage);
+        replying = false;
+        target = language;
+        translate();
     }
 
-    private void load(String from, String to, String words) {
+    private void startReply() {
         request++;
-        web.loadUrl(TranslateUrl.build(from, to, words));
+        replying = true;
+        target = from;
+        message.setText("");
+        message.requestFocus();
+        show(getString(R.string.type_reply, Languages.name(from)), false);
     }
 
-    // shortcut: reads Google's page, so a redesign there brings back the direct route; use the paid Cloud API if it does
-    private void continueFromEnglish(int mine, String to, String previous, long deadline) {
-        web.postDelayed(() -> {
-            if (mine != request) return;
-            web.evaluateJavascript(SOURCE_AND_ENGLISH, json -> {
-                if (mine != request) return;
-                String english = englishFor(text, json);
-                if (!english.isEmpty() && english.equals(previous)) load("en", to, english);
-                else if (SystemClock.uptimeMillis() > deadline) load(from, to, text);
-                else continueFromEnglish(mine, to, english, deadline);
-            });
-        }, 400);
-    }
-
-    // Empty unless the page already shows this message, not the one before it.
-    private static String englishFor(String asked, String json) {
-        try {
-            JSONArray page = new JSONArray(json);
-            boolean same = page.getString(0).replaceAll("\\s", "").equals(asked.replaceAll("\\s", ""));
-            return same ? page.getString(1) : "";
-        } catch (JSONException notReady) {
-            return "";
+    private void translate() {
+        int mine = ++request;
+        String words = message.getText().toString().trim();
+        String key = Languages.saved(this).getString("key", "");
+        if (key.isEmpty()) {
+            show(getString(R.string.no_key), false);
+            return;
         }
+        if (words.isEmpty()) {
+            show(getString(R.string.nothing_copied), false);
+            return;
+        }
+        String instruction = replying
+                ? Gemini.replyInstruction(Languages.englishName(target), friendsMessage)
+                : Gemini.readInstruction(Languages.englishName(from), Languages.englishName(target));
+        show(getString(R.string.translating), false);
+        new Thread(() -> {
+            String shown;
+            boolean worked = false;
+            try {
+                shown = Gemini.translate(key, instruction, words);
+                worked = true;
+            } catch (IOException | JSONException | IllegalArgumentException e) {
+                shown = getString(R.string.failed, e.getMessage());
+            }
+            String text = shown;
+            boolean ok = worked;
+            runOnUiThread(() -> {
+                if (mine == request) show(text, ok);
+            });
+        }).start();
+    }
+
+    private void show(String text, boolean isTranslation) {
+        result.setText(text);
+        copy.setVisibility(isTranslation ? View.VISIBLE : View.GONE);
     }
 
     @Override
     protected void onDestroy() {
         request++;
-        web.destroy();
         super.onDestroy();
     }
 }

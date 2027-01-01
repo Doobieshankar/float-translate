@@ -32,6 +32,8 @@ public class MainActivity extends Activity {
         languagePicker(R.id.from, from, "from", Languages.from(this));
         languagePicker(R.id.to, to, "to", Languages.to(this));
 
+        this.<TextView>findViewById(R.id.key).setText(Languages.saved(this).getString("key", ""));
+
         findViewById(R.id.toggle).setOnClickListener(v -> {
             if (BubbleService.running) {
                 stopService(new Intent(this, BubbleService.class));
@@ -81,6 +83,13 @@ public class MainActivity extends Activity {
         show(BubbleService.running);
         if (startWhenAllowed && Settings.canDrawOverlays(this)) start();
         startWhenAllowed = false;
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        String key = this.<TextView>findViewById(R.id.key).getText().toString().trim();
+        Languages.saved(this).edit().putString("key", key).apply();
     }
 
     private void show(boolean on) {

@@ -11,6 +11,12 @@ It was made for friends who type Kannada in English letters ("hegitheera?"), and
 | `main`, `google-translate` | The Google Translate website, in a popup | Internet |
 | `gemini` | The Gemini API | Internet and your own free API key |
 
+## Gemini key
+
+Create a free key at https://aistudio.google.com/apikey and paste it into the app. It is saved only on your phone, so never commit one to this repository.
+
+On the free tier, Google may use the text you translate to improve its products. See the [Gemini API pricing page](https://ai.google.dev/gemini-api/docs/pricing).
+
 ## Use it
 
 1. Choose the language your friends write in and the language you want.
@@ -32,10 +38,9 @@ You need a JDK (11 or newer) and the Android SDK with platform 34 and build-tool
 ./build.sh
 ```
 
-This runs the self-check and creates `float-translate.apk`.
+This creates `float-translate-gemini.apk`. It installs next to the Google Translate version.
 
 ## Known limits
 
-- Translation quality is Google's. Slang and unusual spellings can come out wrong.
-- The `google-translate` version depends on the layout of Google's website.
-- Up to 1,000 characters are translated at a time.
+- Slang and unusual spellings can come out wrong.
+- The free tier limits how many messages you can translate.

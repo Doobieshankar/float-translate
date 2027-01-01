@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="app.floattranslate" android:versionCode="4" android:versionName="1.3">
+    package="app.floattranslate" android:versionCode="1" android:versionName="1.0">
     <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="34" />
 
     <!-- No accessibility service and no screen capture: those are what make other apps show warnings. -->
@@ -20,7 +20,7 @@
         </activity>
         <activity android:name=".PopupActivity" android:exported="false"
             android:theme="@style/Popup"
-            android:launchMode="singleTask" android:taskAffinity="app.floattranslate.popup"
+            android:launchMode="singleTask" android:taskAffinity="app.floattranslate.gemini.popup"
             android:excludeFromRecents="true" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
         <service android:name=".BubbleService" android:exported="false"

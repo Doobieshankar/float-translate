@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Float Translate</string>
+    <string name="app_name">Float Translate Gemini</string>
     <string name="status_on">The floating button is on. Open any chat.</string>
     <string name="status_off">Choose your languages, then start.</string>
     <string name="from">My friends write in</string>
@@ -10,11 +10,20 @@
     <string name="stop">Stop</string>
     <string name="how_title">How to use it</string>
     <string name="how">1. In a chat, long-press a message and tap Copy.\n2. Tap the floating button to see the translation.\n3. Drag the button if it is in the way.</string>
-    <string name="privacy">Copied text goes to Google Translate only when you tap the button or its notification.</string>
+    <string name="privacy">Text goes to Google Gemini only when you tap the button, its notification or Translate. With a free key, Google may use that text to improve its products.</string>
     <string name="bubble">Translate copied text</string>
     <string name="running">Tap to translate copied text</string>
     <string name="reply">Reply in %1$s</string>
     <string name="close">Close</string>
-    <string name="nothing_copied">Copy a message with words first, or type below</string>
-    <string name="too_long">Long text: only the first part is translated</string>
+    <string name="nothing_copied">Copy a message with words first, or type it above</string>
+    <string name="key">Your Gemini API key</string>
+    <string name="key_hint">Paste your key here</string>
+    <string name="key_help">Free from https://aistudio.google.com/apikey. It stays on this phone and is sent only to Google.</string>
+    <string name="no_key">Open Float Translate Gemini and paste your Gemini API key first.</string>
+    <string name="message_hint">Message</string>
+    <string name="type_reply">Type your reply above in any language, then tap Translate to get it in %1$s.</string>
+    <string name="translate">Translate</string>
+    <string name="translating">Translating…</string>
+    <string name="copy">Copy</string>
+    <string name="failed">Could not translate: %1$s</string>
 </resources>
