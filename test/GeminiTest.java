@@ -22,9 +22,10 @@ import java.util.List;
 public class GeminiTest {
     static void check(boolean ok, String what) { if (!ok) throw new AssertionError(what); }
 
-    // Stands in for Google. Each step is a status code, or an exception to throw instead of answering.
+    // Stands in for Google and NVIDIA. Each step is a status code, or an exception to throw instead of answering.
     static final ArrayDeque<Object> steps = new ArrayDeque<>();
     static final List<String> models = new ArrayList<>();
+    static String nvidiaSays;
 
     static class FakeGoogle extends HttpURLConnection {
         final ByteArrayOutputStream sent = new ByteArrayOutputStream();
@@ -39,6 +40,9 @@ public class GeminiTest {
             check("close".equals(getRequestProperty("Connection")), "connection must not be reused");
             JSONObject body = new JSONObject(sent.toString());
             models.add(body.getString("model"));
+            boolean nvidia = url.getHost().equals("integrate.api.nvidia.com");
+            check(nvidia == (getRequestProperty("x-goog-api-key") == null), "the Gemini key goes only to Google");
+            check(!nvidia || !body.toString().contains("earlier"), "NVIDIA does not get earlier messages");
             Object step = steps.remove();
             if (step instanceof IOException) throw (IOException) step;
             if (step instanceof JSONException) throw (JSONException) step;
@@ -46,6 +50,10 @@ public class GeminiTest {
         }
 
         @Override public InputStream getInputStream() {
+            if (url.getHost().equals("integrate.api.nvidia.com")) {
+                return new ByteArrayInputStream(("{\"choices\":[{\"message\":{\"content\":"
+                        + "\"{\\\"translation\\\":\\\"" + nvidiaSays + "\\\",\\\"replies\\\":[]}\"}}]}").getBytes());
+            }
             JSONObject text = new JSONObject().put("type", "text").put("text", "{\"translation\":\"hi\",\"replies\":[]}");
             JSONObject output = new JSONObject().put("type", "model_output").put("content", new JSONArray().put(text));
             return new ByteArrayInputStream(new JSONObject().put("steps", new JSONArray().put(output)).toString().getBytes());
@@ -62,13 +70,18 @@ public class GeminiTest {
 
     // Returns the translation, or the exception's name; expects this many requests.
     static String read(int requests, Object... answers) {
+        return read("", requests, answers);
+    }
+
+    static String read(String nvidiaKey, int requests, Object... answers) {
         steps.clear();
         models.clear();
         for (Object answer : answers) steps.add(answer);
         String result;
         try {
-            result = Gemini.read("key", "Kannada", "Tamil", "hegitheera", new JSONArray(), new JSONArray()).getString("translation");
-        } catch (IOException e) {
+            result = Gemini.read("key", nvidiaKey, "Kannada", "Tamil", "hegitheera",
+                    new JSONArray().put("earlier"), new JSONArray().put("earlier")).getString("translation");
+        } catch (IOException | JSONException e) {
             result = e.getClass().getSimpleName();
         }
         check(models.size() == requests, "requests: " + models);
@@ -88,6 +101,16 @@ public class GeminiTest {
         check(read(2, new SocketTimeoutException(), new SocketTimeoutException()).equals("SocketTimeoutException"), "gives up after two");
         check(read(5, 503, 429, 404, new JSONException("cut off"), 200).equals("hi") && models.get(4).equals("gemini-3.1-flash-lite"), "every Gemini model is tried");
         check(read(5, 503, 503, 503, 503, 503).equals("Refused"), "all busy");
+        nvidiaSays = "nvidia";
+        check(read("nv", 1, 200).equals("hi"), "NVIDIA is not asked when Gemini answers");
+        check(read("nv", 6, 429, 429, 429, 429, 429, 200).equals("nvidia"), "NVIDIA helps when Gemini is used up");
+        check(read("nv", 3, new SocketTimeoutException(), new SocketTimeoutException(), 200).equals("nvidia"), "NVIDIA helps when Gemini is silent");
+        check(read("nv", 1, 400).equals("Refused"), "a wrong Gemini key is shown, not hidden by NVIDIA");
+        check(read("nv", 1, new UnknownHostException()).equals("UnknownHostException"), "offline does not ask NVIDIA");
+        check(read("nv", 6, 429, 429, 429, 429, 429, 401).equals("Refused"), "a wrong NVIDIA key is shown");
+        check(read("nv", 7, 429, 429, 429, 429, 429, new JSONException("cut off"), 200).equals("nvidia"), "NVIDIA gets a second try");
+        nvidiaSays = "";
+        check(read("nv", 7, 429, 429, 429, 429, 429, 200, 200).equals("JSONException"), "an empty answer is not a translation");
 
         check(Gemini.answer("{\"steps\":[{\"type\":\"thought\"},{\"type\":\"model_output\",\"content\":"
                 + "[{\"type\":\"text\",\"text\":\"How are \"},{\"type\":\"text\",\"text\":\"you?\"}]}]}").equals("How are you?"), "answer");

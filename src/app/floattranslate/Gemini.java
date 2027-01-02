@@ -20,7 +20,11 @@ class Gemini {
             "gemini-helium", "gemini-3.8-flash", "gemini-3.6-flash", // 20 messages each
             "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"}; // 500 each, less accurate; Google retires 3.1 in May 2027
 
-    // Google answered, but with an error.
+    // The backup for when Gemini is busy or used up: free, about 10,000 messages a day, slower and less accurate.
+    // shortcut: one model, and NVIDIA changes its free ones often; put another from its list here when this one goes.
+    private static final String NVIDIA_MODEL = "thinkingmachines/inkling-2-small";
+
+    // Google or NVIDIA answered, but with an error.
     static class Refused extends IOException {
         final int status;
 
@@ -44,8 +48,13 @@ class Gemini {
     private static final String STYLE = " Write it the way the friend types in message and friend_messages: same language, same"
             + " alphabet, similar spelling, and the same mix of English words. If they type with English letters, so do you.";
 
+    // Without this, NVIDIA's model explains its guesses inside the translation.
+    private static final String ONLY_TEXT = " Each field holds only the finished text, as one person would type it to another:"
+            + " no explanations, no notes about the language, no alternatives and no slashes. If unsure, give your best guess."
+            + " Write every translation and meaning in the normal script of its language.";
+
     // Returns {translation, replies: [{text, meaning}]}.
-    static JSONObject read(String key, String from, String to, String message, JSONArray friendMessages,
+    static JSONObject read(String key, String nvidiaKey, String from, String to, String message, JSONArray friendMessages,
             JSONArray myReplies) throws IOException, JSONException {
         String instruction = "You help me chat with a friend. Translate message into " + to + ". The friend wrote it in " + from
                 + ", possibly typed in English letters with casual spelling and mixed with English words. Work out the meaning"
@@ -56,18 +65,18 @@ class Gemini {
         JSONObject input = new JSONObject().put("message", message)
                 .put("friend_messages", friendMessages).put("my_replies", myReplies);
         JSONObject replies = new JSONObject().put("type", "array").put("items", REPLY);
-        return ask(key, instruction, input, object(new JSONObject().put("translation", TEXT).put("replies", replies)));
+        return ask(key, nvidiaKey, instruction, input, object(new JSONObject().put("translation", TEXT).put("replies", replies)));
     }
 
     // Returns {text, meaning}.
-    static JSONObject write(String key, String from, String to, String myWords, String message,
+    static JSONObject write(String key, String nvidiaKey, String from, String to, String myWords, String message,
             JSONArray friendMessages) throws IOException, JSONException {
         String instruction = "You help me chat with a friend who writes in " + from + ". Put my_words into the friend's language as"
                 + " a casual reply to message, keeping exactly what I mean." + STYLE + " Give the meaning of the result in " + to
                 + "." + RULES;
         JSONObject input = new JSONObject().put("my_words", myWords).put("message", message)
                 .put("friend_messages", friendMessages);
-        return ask(key, instruction, input, REPLY);
+        return ask(key, nvidiaKey, instruction, input, REPLY);
     }
 
     private static final JSONObject TEXT, REPLY;
@@ -85,14 +94,31 @@ class Gemini {
         return new JSONObject().put("type", "object").put("properties", fields).put("required", fields.names());
     }
 
+    private static JSONObject ask(String key, String nvidiaKey, String instruction, JSONObject input, JSONObject schema)
+            throws IOException, JSONException {
+        try {
+            return askGemini(key, instruction, input, schema);
+        } catch (UnknownHostException offline) {
+            throw offline;
+        } catch (IOException | JSONException failed) {
+            boolean wrongKey = failed instanceof Refused && !((Refused) failed).otherModelsMayWork();
+            if (nvidiaKey.isEmpty() || wrongKey) throw failed;
+            try {
+                return askNvidia(nvidiaKey, instruction, input, schema);
+            } catch (JSONException unreadable) {
+                return askNvidia(nvidiaKey, instruction, input, schema); // now and then it answers with empty fields
+            }
+        }
+    }
+
     // Moves on to the next model when one is silent, busy, over its limit or retired.
-    private static JSONObject ask(String key, String instruction, JSONObject input, JSONObject schema)
+    private static JSONObject askGemini(String key, String instruction, JSONObject input, JSONObject schema)
             throws IOException, JSONException {
         int silent = 0;
         for (int i = 0; ; i++) {
             boolean lastModel = i == MODELS.length - 1;
             try {
-                return send(MODELS[i], key, instruction, input, schema);
+                return askModel(MODELS[i], key, instruction, input, schema);
             } catch (UnknownHostException offline) {
                 throw offline;
             } catch (Refused refused) {
@@ -105,7 +131,7 @@ class Gemini {
         }
     }
 
-    private static JSONObject send(String model, String key, String instruction, JSONObject input, JSONObject schema)
+    private static JSONObject askModel(String model, String key, String instruction, JSONObject input, JSONObject schema)
             throws IOException, JSONException {
         JSONObject body = new JSONObject()
                 .put("model", model)
@@ -114,22 +140,49 @@ class Gemini {
                 .put("input", input.toString())
                 .put("response_format", new JSONObject().put("type", "text").put("mime_type", "application/json").put("schema", schema))
                 .put("generation_config", new JSONObject().put("thinking_level", "low"));
+        return new JSONObject(answer(send("https://generativelanguage.googleapis.com/v1beta/interactions",
+                "x-goog-api-key", key, body, 20_000)));
+    }
 
-        HttpURLConnection http = (HttpURLConnection)
-                new URL("https://generativelanguage.googleapis.com/v1beta/interactions").openConnection();
+    private static JSONObject askNvidia(String key, String instruction, JSONObject input, JSONObject schema)
+            throws IOException, JSONException {
+        // NVIDIA records what it gets, so it sees this message only, not the earlier ones.
+        input.remove("friend_messages");
+        input.remove("my_replies");
+        JSONObject body = new JSONObject()
+                .put("model", NVIDIA_MODEL)
+                .put("messages", new JSONArray()
+                        .put(new JSONObject().put("role", "system").put("content", instruction + ONLY_TEXT))
+                        .put(new JSONObject().put("role", "user").put("content", input.toString())))
+                .put("max_tokens", 3000)
+                .put("response_format", new JSONObject().put("type", "json_schema").put("json_schema",
+                        new JSONObject().put("name", "answer").put("strict", true).put("schema", schema)));
+        try {
+            JSONObject answer = new JSONObject(new JSONObject(send("https://integrate.api.nvidia.com/v1/chat/completions",
+                    "Authorization", "Bearer " + key, body, 45_000))
+                    .getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content"));
+            if ((answer.optString("translation") + answer.optString("text")).trim().isEmpty()) throw new JSONException("empty answer");
+            return answer;
+        } catch (Refused refused) {
+            throw new Refused("NVIDIA: " + refused.getMessage(), refused.status);
+        }
+    }
+
+    private static String send(String url, String keyHeader, String key, JSONObject body, int wait) throws IOException {
+        HttpURLConnection http = (HttpURLConnection) new URL(url).openConnection();
         try {
             http.setConnectTimeout(10_000);
-            http.setReadTimeout(20_000);
+            http.setReadTimeout(wait);
             http.setDoOutput(true);
             // Android would reuse the last connection, which may have died since: the request then waits for nothing.
             http.setRequestProperty("Connection", "close");
             http.setRequestProperty("Content-Type", "application/json");
-            http.setRequestProperty("Api-Revision", "2026-05-20");
-            http.setRequestProperty("x-goog-api-key", key);
+            http.setRequestProperty("Api-Revision", "2026-05-20"); // Gemini's; NVIDIA ignores it
+            http.setRequestProperty(keyHeader, key);
             try (OutputStream out = http.getOutputStream()) {
                 out.write(body.toString().getBytes(StandardCharsets.UTF_8));
             }
-            if (http.getResponseCode() == 200) return new JSONObject(answer(readAll(http.getInputStream())));
+            if (http.getResponseCode() == 200) return readAll(http.getInputStream());
             throw new Refused(refusal(readAll(http.getErrorStream()), http.getResponseCode()), http.getResponseCode());
         } finally {
             http.disconnect();

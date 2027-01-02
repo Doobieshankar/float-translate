@@ -140,7 +140,7 @@ public class PopupActivity extends Activity {
         visible(R.id.again, false);
         JSONObject mine = entry;
         ask(R.id.status, () -> {
-            JSONObject answer = Gemini.read(key(), Languages.englishName(from), Languages.englishName(to),
+            JSONObject answer = Gemini.read(key("key"), key("nvidia"), Languages.englishName(from), Languages.englishName(to),
                     message, friendMessages, myReplies);
             mine.put("translation", answer.getString("translation")).put("replies", answer.getJSONArray("replies"));
             History.save(getApplicationContext(), mine); // saved here so that closing the popup early loses nothing
@@ -226,7 +226,7 @@ public class PopupActivity extends Activity {
         JSONArray friendMessages = History.friendMessages(this, from, message);
         text(R.id.write_status, getString(R.string.translating));
         showReplies(R.id.written, new JSONArray());
-        ask(R.id.write_status, () -> Gemini.write(key(), Languages.englishName(from), Languages.englishName(to),
+        ask(R.id.write_status, () -> Gemini.write(key("key"), key("nvidia"), Languages.englishName(from), Languages.englishName(to),
                 words, message, friendMessages), answer -> {
             text(R.id.write_status, "");
             showReplies(R.id.written, new JSONArray().put(answer));
@@ -274,13 +274,13 @@ public class PopupActivity extends Activity {
 
     // Asking for a translation, for screens 1 and 2.
 
-    private String key() {
-        return Languages.saved(this).getString("key", "");
+    private String key(String name) {
+        return Languages.saved(this).getString(name, "");
     }
 
     private void ask(int status, Work work, Done done, Runnable failed) {
         int mine = ++request;
-        if (key().isEmpty()) {
+        if (key("key").isEmpty()) {
             text(status, getString(R.string.no_key));
             failed.run();
             return;
