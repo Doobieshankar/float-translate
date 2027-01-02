@@ -155,6 +155,7 @@ class Gemini {
                         .put(new JSONObject().put("role", "system").put("content", instruction + ONLY_TEXT))
                         .put(new JSONObject().put("role", "user").put("content", input.toString())))
                 .put("max_tokens", 3000)
+                .put("reasoning_effort", "low") // as accurate in tests, and about 6 seconds instead of 10
                 .put("response_format", new JSONObject().put("type", "json_schema").put("json_schema",
                         new JSONObject().put("name", "answer").put("strict", true).put("schema", schema)));
         try {
