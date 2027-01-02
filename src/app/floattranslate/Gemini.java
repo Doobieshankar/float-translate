@@ -48,10 +48,11 @@ class Gemini {
     private static final String STYLE = " Write it the way the friend types in message and friend_messages: same language, same"
             + " alphabet, similar spelling, and the same mix of English words. If they type with English letters, so do you.";
 
-    // Without this, NVIDIA's model explains its guesses inside the translation.
+    // Without this, NVIDIA's model explains its guesses inside the translation and mixes up the two languages.
     private static final String ONLY_TEXT = " Each field holds only the finished text, as one person would type it to another:"
             + " no explanations, no notes about the language, no alternatives and no slashes. If unsure, give your best guess."
-            + " Write every translation and meaning in the normal script of its language.";
+            + " Write every translation and meaning in the normal script of its language."
+            + " Text that I send to the friend uses only the friend's language and English words, never words from the language of its meaning.";
 
     // Returns {translation, replies: [{text, meaning}]}.
     static JSONObject read(String key, String nvidiaKey, String from, String to, String message, JSONArray friendMessages,
