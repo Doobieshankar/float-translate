@@ -97,17 +97,17 @@ class Gemini {
     private static JSONObject ask(String key, String nvidiaKey, String instruction, JSONObject input, JSONObject schema)
             throws IOException, JSONException {
         try {
-            return askGemini(key, instruction, input, schema);
+            if (!key.isEmpty()) return askGemini(key, instruction, input, schema);
         } catch (UnknownHostException offline) {
             throw offline;
         } catch (IOException | JSONException failed) {
             boolean wrongKey = failed instanceof Refused && !((Refused) failed).otherModelsMayWork();
             if (nvidiaKey.isEmpty() || wrongKey) throw failed;
-            try {
-                return askNvidia(nvidiaKey, instruction, input, schema);
-            } catch (JSONException unreadable) {
-                return askNvidia(nvidiaKey, instruction, input, schema); // now and then it answers with empty fields
-            }
+        }
+        try {
+            return askNvidia(nvidiaKey, instruction, input, schema);
+        } catch (JSONException unreadable) {
+            return askNvidia(nvidiaKey, instruction, input, schema); // now and then it answers with empty fields
         }
     }
 

@@ -70,16 +70,20 @@ public class GeminiTest {
 
     // Returns the translation, or the exception's name; expects this many requests.
     static String read(int requests, Object... answers) {
-        return read("", requests, answers);
+        return read("key", "", requests, answers);
     }
 
     static String read(String nvidiaKey, int requests, Object... answers) {
+        return read("key", nvidiaKey, requests, answers);
+    }
+
+    static String read(String geminiKey, String nvidiaKey, int requests, Object... answers) {
         steps.clear();
         models.clear();
         for (Object answer : answers) steps.add(answer);
         String result;
         try {
-            result = Gemini.read("key", nvidiaKey, "Kannada", "Tamil", "hegitheera",
+            result = Gemini.read(geminiKey, nvidiaKey, "Kannada", "Tamil", "hegitheera",
                     new JSONArray().put("earlier"), new JSONArray().put("earlier")).getString("translation");
         } catch (IOException | JSONException e) {
             result = e.getClass().getSimpleName();
@@ -109,6 +113,7 @@ public class GeminiTest {
         check(read("nv", 1, new UnknownHostException()).equals("UnknownHostException"), "offline does not ask NVIDIA");
         check(read("nv", 6, 429, 429, 429, 429, 429, 401).equals("Refused"), "a wrong NVIDIA key is shown");
         check(read("nv", 7, 429, 429, 429, 429, 429, new JSONException("cut off"), 200).equals("nvidia"), "NVIDIA gets a second try");
+        check(read("", "nv", 1, 200).equals("nvidia"), "NVIDIA alone is enough");
         nvidiaSays = "";
         check(read("nv", 7, 429, 429, 429, 429, 429, 200, 200).equals("JSONException"), "an empty answer is not a translation");
 

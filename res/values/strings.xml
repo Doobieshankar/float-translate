@@ -10,7 +10,7 @@
     <string name="stop">Stop</string>
     <string name="how_title">How to use it</string>
     <string name="how">1. In a chat, long-press a message and tap Copy.\n2. Tap the floating button to see the translation and reply ideas.\n3. Tap a reply to copy it, then paste it in the chat.\n\nEvery message and its reply ideas stay under the clock icon.</string>
-    <string name="privacy">Your messages are saved only on this phone. When you translate, the new message and samples of up to 10 earlier messages and replies go to Google Gemini so that replies match how you two write. With a free Gemini key, Google may use that text to improve its products. If you add an NVIDIA key, the new message goes to NVIDIA when Gemini cannot answer. NVIDIA records it and may use it to improve its products.</string>
+    <string name="privacy">Your messages are saved only on this phone. When you translate, the new message and samples of up to 10 earlier messages and replies go to Google Gemini so that replies match how you two write. With a free Gemini key, Google may use that text to improve its products. If you add an NVIDIA key, the new message goes to NVIDIA when Gemini cannot answer or has no key. NVIDIA records it and may use it to improve its products.</string>
     <string name="bubble">Translate copied text</string>
     <string name="running">Tap to translate copied text</string>
     <string name="close">Close</string>
@@ -18,8 +18,8 @@
     <string name="key_hint">Paste your key here</string>
     <string name="key_help">Free from https://aistudio.google.com/apikey. It stays on this phone and is sent only to Google.</string>
     <string name="nvidia">Your NVIDIA API key (optional)</string>
-    <string name="nvidia_help">A backup for when Gemini is busy or used up. Slower and less accurate. Free from https://build.nvidia.com. It stays on this phone and is sent only to NVIDIA.</string>
-    <string name="no_key">Open Float Translate Gemini and paste your Gemini API key first.</string>
+    <string name="nvidia_help">A backup for when Gemini is busy or used up. It also works without a Gemini key. Slower and less accurate. Free from https://build.nvidia.com. It stays on this phone and is sent only to NVIDIA.</string>
+    <string name="no_key">Open Float Translate Gemini and paste a Gemini or NVIDIA API key first.</string>
     <string name="translate">Translate</string>
     <string name="translating">Translating…</string>
     <string name="copy">Copy</string>

@@ -280,7 +280,7 @@ public class PopupActivity extends Activity {
 
     private void ask(int status, Work work, Done done, Runnable failed) {
         int mine = ++request;
-        if (key("key").isEmpty()) {
+        if (key("key").isEmpty() && key("nvidia").isEmpty()) {
             text(status, getString(R.string.no_key));
             failed.run();
             return;
